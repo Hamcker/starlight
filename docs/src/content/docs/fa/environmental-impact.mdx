@@ -1,0 +1,125 @@
+---
+title: مستندات سازگار با محیط زیست
+description: یاد بگیرید Starlight چطور به شما کمک می‌کند وب‌سایت‌های مستندات سبزتری بسازید و ردپای کربن خود را کاهش دهید.
+---
+
+برآوردها نشان می‌دهد که سهم صنعت وب از تغییرات اقلیمی بین [۲٪][sf] تا [۴٪ از کل انتشار کربن جهان][bbc] است؛ تقریباً برابر با انتشار کربن صنعت هواپیمایی.
+محاسبه اثر زیست‌محیطی یک وب‌سایت به عوامل پیچیده زیادی بستگی دارد، اما این راهنما چند نکته برای کاهش ردپای زیست‌محیطی وب‌سایت مستندات شما ارائه می‌دهد.
+
+خبر خوب این است که انتخاب Starlight شروع بسیار خوبی است.
+بر اساس Website Carbon Calculator، این وب‌سایت [از ۹۸٪ صفحه‌های وب آزمایش‌شده پاک‌تر است][sl-carbon] و در هر بازدید از صفحه ۰٫۰۱ گرم CO₂ تولید می‌کند.
+
+## حجم صفحه
+
+هرچه یک صفحه وب داده بیشتری منتقل کند، انرژی بیشتری مصرف می‌کند.
+بر اساس [داده‌های HTTP Archive][http]، در آوریل ۲۰۲۳ کاربر برای باز کردن یک صفحه وب متوسط (میانه) باید بیش از ۲۰۰۰ کیلوبایت داده دانلود می‌کرد.
+
+Starlight صفحه‌ها را تا جای ممکن سبک می‌سازد.
+برای مثال، کاربر در اولین بازدید کمتر از ۵۰ کیلوبایت داده فشرده دانلود می‌کند؛ یعنی فقط ۲٫۵٪ از میانه HTTP Archive.
+با یک استراتژی کش (caching) خوب، بازدیدهای بعدی می‌توانند فقط حدود ۱۰ کیلوبایت دانلود داشته باشند.
+
+### تصاویر
+
+با اینکه Starlight نقطه شروع خوبی است، تصاویری که به صفحه‌های مستندات اضافه می‌کنید می‌توانند به‌سرعت حجم صفحه را زیاد کنند.
+Starlight از [پشتیبانی Astro برای بهینه‌سازی فایل‌ها (assets)][assets] استفاده می‌کند تا تصاویر محلی در فایل‌های Markdown و MDX را بهینه کند.
+
+### کامپوننت‌های رابط کاربری
+
+کامپوننت‌هایی که با فریم‌ورک‌های رابط کاربری مثل React یا Vue ساخته می‌شوند، به‌راحتی می‌توانند مقدار زیادی JavaScript به صفحه اضافه کنند.
+چون Starlight بر پایه Astro ساخته شده، به لطف [Astro Islands][islands] این کامپوننت‌ها **به‌طور پیش‌فرض هیچ JavaScriptای در سمت کاربر (client-side) بارگذاری نمی‌کنند**.
+
+### کش (Caching)
+
+کش تعیین می‌کند که مرورگر داده‌هایی را که قبلاً دانلود کرده چه مدت نگه دارد و دوباره استفاده کند.
+یک استراتژی کش خوب مطمئن می‌شود که کاربر وقتی محتوا تغییر می‌کند هرچه زودتر محتوای جدید را بگیرد، و در عین حال وقتی محتوا تغییری نکرده، آن را بی‌دلیل بارها و بارها دانلود نکند.
+
+رایج‌ترین راه برای پیکربندی کش، استفاده از [هدر HTTP به نام `Cache-Control`][cache] است.
+در Starlight می‌توانید برای همه فایل‌های پوشه `/_astro/` زمان کش طولانی تعیین کنید.
+این پوشه شامل فایل‌های CSS، JavaScript و دیگر فایل‌های bundle‌شده است که می‌توان آن‌ها را با خیال راحت برای همیشه کش کرد و از دانلودهای غیرضروری جلوگیری کرد:
+
+```
+Cache-Control: public, max-age=604800, immutable
+```
+
+نحوه پیکربندی کش به سرویس میزبانی (hosting) شما بستگی دارد. برای مثال، Vercel این استراتژی کش را بدون نیاز به هیچ پیکربندی‌ای برای شما اعمال می‌کند، و در Netlify می‌توانید با اضافه کردن یک فایل `public/_headers` به پروژه، [هدرهای سفارشی][ntl-headers] تعیین کنید:
+
+```
+/_astro/*
+  Cache-Control: public
+  Cache-Control: max-age=604800
+  Cache-Control: immutable
+```
+
+[cache]: https://csswizardry.com/2019/03/cache-control-for-civilians/
+[ntl-headers]: https://docs.netlify.com/routing/headers/
+
+## مصرف انرژی
+
+نحوه ساخت یک صفحه وب روی انرژی‌ای که برای اجرای آن در دستگاه کاربر لازم است اثر می‌گذارد.
+Starlight با استفاده از کمترین مقدار JavaScript، توان پردازشی لازم برای بارگذاری و رندر صفحه‌ها در گوشی، تبلت یا کامپیوتر کاربر را کاهش می‌دهد.
+
+در اضافه کردن قابلیت‌هایی مثل اسکریپت‌های آنالیتیکس یا محتوای سنگین از نظر JavaScript، مثل ویدیوهای جاسازی‌شده، دقت کنید؛ چون می‌توانند مصرف انرژی صفحه را بالا ببرند.
+اگر به آنالیتیکس نیاز دارید، یک گزینه سبک مثل [Cabin][cabin]، [Fathom][fathom] یا [Plausible][plausible] را انتخاب کنید.
+ویدیوهای جاسازی‌شده مثل YouTube و Vimeo را می‌توان بهتر کرد؛ به این شکل که [ویدیو فقط بعد از تعامل کاربر بارگذاری شود][lazy-video].
+بسته‌هایی مثل [`astro-embed`][embed] برای سرویس‌های رایج در این کار کمک می‌کنند.
+
+:::tip[می‌دانستید؟]
+تجزیه (parse) و کامپایل JavaScript یکی از پرهزینه‌ترین کارهایی است که مرورگرها باید انجام دهند.
+در مقایسه با رندر یک تصویر JPEG با همان حجم، [پردازش JavaScript ممکن است بیش از ۳۰ برابر بیشتر طول بکشد][cost-of-js].
+:::
+
+[cabin]: https://withcabin.com/
+[fathom]: https://usefathom.com/
+[plausible]: https://plausible.io/
+[lazy-video]: https://web.dev/iframe-lazy-loading/
+[embed]: https://www.npmjs.com/package/astro-embed
+[cost-of-js]: https://medium.com/dev-channel/the-cost-of-javascript-84009f51e99e
+
+## میزبانی
+
+جایی که یک صفحه وب میزبانی می‌شود می‌تواند اثر بزرگی روی سازگاری وب‌سایت مستندات شما با محیط زیست داشته باشد.
+مراکز داده و مزرعه‌های سرور می‌توانند اثر زیست‌محیطی زیادی داشته باشند؛ از جمله مصرف بالای برق و استفاده زیاد از آب.
+
+انتخاب سرویس میزبانی که از انرژی تجدیدپذیر استفاده می‌کند، یعنی انتشار کربن کمتر برای وب‌سایت شما. [Green Web Directory][gwb] یکی از ابزارهایی است که به شما در پیدا کردن چنین شرکت‌های میزبانی کمک می‌کند.
+
+[gwb]: https://www.thegreenwebfoundation.org/directory/
+
+## مقایسه‌ها
+
+کنجکاوید بدانید فریم‌ورک‌های مستندسازی دیگر چطور هستند؟
+این آزمایش‌ها با [Website Carbon Calculator][wcc] صفحه‌های مشابهی را که با ابزارهای مختلف ساخته شده‌اند مقایسه می‌کنند.
+
+import CarbonComparison from '../../../components/carbon-comparison.astro';
+
+<CarbonComparison
+	labels={{
+		framework: 'فریم‌ورک',
+		co2: 'CO₂ در هر بازدید از صفحه',
+		rating: 'رتبه',
+		note: 'داده‌ها در تاریخ {{date}} جمع‌آوری شده‌اند. برای دیدن اعداد به‌روز روی یک لینک کلیک کنید.',
+	}}
+/>
+
+## منابع بیشتر
+
+### ابزارها
+
+- [Website Carbon Calculator][wcc]
+- [GreenFrame](https://greenframe.io/)
+- [Ecograder](https://ecograder.com/)
+- [WebPageTest Carbon Control](https://www.webpagetest.org/carbon-control/)
+
+### مقاله‌ها و سخنرانی‌ها
+
+- [“Building a greener web”](https://youtu.be/EfPoOt7T5lg)، سخنرانی Michelle Barker
+- [“Sustainable Web Development Strategies Within An Organization”](https://www.smashingmagazine.com/2022/10/sustainable-web-development-strategies-organization/)، مقاله Michelle Barker
+- [“A sustainable web for everyone”](https://2021.stateofthebrowser.com/speakers/tom-greenwood/)، سخنرانی Tom Greenwood
+- [“How Web Content Can Affect Power Usage”](https://webkit.org/blog/8970/how-web-content-can-affect-power-usage/)، مقاله Benjamin Poulain و Simon Fraser
+
+[sf]: https://www.sciencefocus.com/science/what-is-the-carbon-footprint-of-the-internet/
+[bbc]: https://www.bbc.com/future/article/20200305-why-your-internet-habits-are-not-as-clean-as-you-think
+[sl-carbon]: https://www.websitecarbon.com/website/starlight-astro-build-getting-started/
+[http]: https://httparchive.org/reports/state-of-the-web
+[assets]: https://docs.astro.build/en/guides/images/
+[islands]: https://docs.astro.build/en/concepts/islands/
+[wcc]: https://www.websitecarbon.com/

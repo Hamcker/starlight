@@ -1,0 +1,215 @@
+---
+title: جست‌وجو در وب‌سایت
+description: با قابلیت‌های داخلی جست‌وجوی Starlight و روش سفارشی‌سازی آن‌ها آشنا شوید.
+tableOfContents:
+  maxHeadingLevel: 4
+---
+
+import { Tabs, TabItem, Steps } from '@astrojs/starlight/components';
+
+وب‌سایت‌های Starlight به‌طور پیش‌فرض جست‌وجوی تمام‌متن (full-text search) دارند که با [Pagefind](https://pagefind.app/) کار می‌کند؛ یک ابزار جست‌وجوی سریع و کم‌مصرف برای وب‌سایت‌های استاتیک.
+
+برای فعال کردن جست‌وجو به هیچ پیکربندی‌ای نیاز نیست. وب‌سایت را build و منتشر کنید، سپس با نوار جست‌وجو در بالای وب‌سایت محتوا را پیدا کنید.
+
+## پنهان کردن محتوا از نتایج جست‌وجو
+
+### حذف یک صفحه
+
+برای حذف یک صفحه از ایندکس جست‌وجو، [`pagefind: false`](/fa/reference/frontmatter/#pagefind) را به frontmatter آن صفحه اضافه کنید:
+
+```md title="src/content/docs/not-indexed.md" ins={3}
+---
+title: محتوایی که باید از جست‌وجو پنهان شود
+pagefind: false
+---
+```
+
+### حذف بخشی از صفحه
+
+Pagefind محتوای داخل هر عنصری را که ویژگی [`data-pagefind-ignore`](https://pagefind.app/docs/indexing/#removing-individual-elements-from-the-index) دارد نادیده می‌گیرد.
+
+در مثال زیر، پاراگراف اول در نتایج جست‌وجو نمایش داده می‌شود، اما محتوای `<div>` نمایش داده نمی‌شود:
+
+```md title="src/content/docs/partially-indexed.md" ins="data-pagefind-ignore"
+---
+title: صفحه‌ای که بخشی از آن ایندکس شده
+---
+
+این متن در جست‌وجو پیدا می‌شود.
+
+<div data-pagefind-ignore>
+
+این متن از جست‌وجو پنهان است.
+
+</div>
+```
+
+## سرویس‌های جست‌وجوی جایگزین
+
+### Algolia DocSearch
+
+اگر به [برنامه DocSearch در Algolia](https://docsearch.algolia.com/) دسترسی دارید و می‌خواهید به‌جای Pagefind از آن استفاده کنید، می‌توانید از افزونه رسمی DocSearch برای Starlight استفاده کنید.
+
+<Steps>
+
+1. بسته `@astrojs/starlight-docsearch` را نصب کنید:
+
+   <Tabs syncKey="pkg">
+
+   <TabItem label="npm">
+
+   ```sh
+   npm install @astrojs/starlight-docsearch
+   ```
+
+   </TabItem>
+
+   <TabItem label="pnpm">
+
+   ```sh
+   pnpm add @astrojs/starlight-docsearch
+   ```
+
+   </TabItem>
+
+   <TabItem label="Yarn">
+
+   ```sh
+   yarn add @astrojs/starlight-docsearch
+   ```
+
+   </TabItem>
+
+   </Tabs>
+
+2. DocSearch را به پیکربندی [`plugins`](/fa/reference/configuration/#plugins) در Starlight، در فایل `astro.config.mjs`، اضافه کنید و `appId`، `apiKey` و `indices` حساب Algolia خود را به آن بدهید:
+
+   ```js ins={4,10-16}
+   // astro.config.mjs
+   import { defineConfig } from 'astro/config';
+   import starlight from '@astrojs/starlight';
+   import starlightDocSearch from '@astrojs/starlight-docsearch';
+
+   export default defineConfig({
+   	integrations: [
+   		starlight({
+   			title: 'Site with DocSearch',
+   			plugins: [
+   				starlightDocSearch({
+   					appId: 'YOUR_APP_ID',
+   					apiKey: 'YOUR_SEARCH_API_KEY',
+   					indices: ['YOUR_INDEX_NAME'],
+   				}),
+   			],
+   		}),
+   	],
+   });
+   ```
+
+</Steps>
+
+با این پیکربندی، نوار جست‌وجوی وب‌سایت شما به‌جای پنجره جست‌وجوی پیش‌فرض، پنجره (modal) جست‌وجوی Algolia را باز می‌کند.
+
+#### پیکربندی DocSearch
+
+افزونه DocSearch برای Starlight امکان سفارشی‌سازی کامپوننت DocSearch را با این گزینه‌ها فراهم می‌کند:
+
+- `indices`: ایندکس‌هایی از Algolia که جست‌وجو در آن‌ها انجام می‌شود. هر آیتم می‌تواند یک نام ایندکس باشد، یا یک شیء با `name` و یک شیء اختیاری `searchParameters` که [پارامترهای جست‌وجوی Algolia](https://www.algolia.com/doc/api-reference/search-api-parameters/) را برای آن ایندکس سفارشی می‌کند.
+- `maxResultsPerGroup`: تعداد نتایجی را که برای هر گروه جست‌وجو نمایش داده می‌شود محدود می‌کند. مقدار پیش‌فرض `5` است.
+- `disableUserPersonalization`: جلوی ذخیره شدن جست‌وجوهای اخیر و موارد مورد علاقه کاربر در local storage را می‌گیرد. مقدار پیش‌فرض `false` است.
+- `insights`: افزونه Algolia Insights را فعال می‌کند و رویدادهای جست‌وجو را به ایندکس DocSearch شما می‌فرستد. مقدار پیش‌فرض `false` است.
+- `askAi`: قابلیت Ask AI را با استفاده از شناسه (ID) ایجنت [Algolia Agent Studio](https://docsearch.algolia.com/docs/agent-studio/getting-started/) شما فعال می‌کند. برای سفارشی‌سازی گزینه‌های دیگر Ask AI، بخش [«گزینه‌های بیشتر DocSearch»](#گزینههای-بیشتر-docsearch) را ببینید.
+
+##### گزینه‌های بیشتر DocSearch
+
+برای دادن گزینه‌های دیگر به کامپوننت DocSearch، از جمله گزینه‌هایی که تابع هستند مثل `transformItems()` یا `resultsFooterComponent()`، به یک فایل پیکربندی جداگانه نیاز دارید.
+
+<Steps>
+
+1. یک فایل TypeScript بسازید که پیکربندی DocSearch شما را export کند.
+
+   ```ts
+   // src/config/docsearch.ts
+   import type { DocSearchClientOptions } from '@astrojs/starlight-docsearch';
+
+   export default {
+   	appId: 'YOUR_APP_ID',
+   	apiKey: 'YOUR_SEARCH_API_KEY',
+   	indices: ['YOUR_INDEX_NAME'],
+   	getMissingResultsUrl({ query }) {
+   		return `https://github.com/algolia/docsearch/issues/new?title=${encodeURIComponent(query)}`;
+   	},
+   	// ...
+   } satisfies DocSearchClientOptions;
+   ```
+
+2. مسیر فایل پیکربندی را در `astro.config.mjs` به افزونه DocSearch در Starlight بدهید.
+
+   ```js {11-13}
+   // astro.config.mjs
+   import { defineConfig } from 'astro/config';
+   import starlight from '@astrojs/starlight';
+   import starlightDocSearch from '@astrojs/starlight-docsearch';
+
+   export default defineConfig({
+   	integrations: [
+   		starlight({
+   			title: 'Site with DocSearch',
+   			plugins: [
+   				starlightDocSearch({
+   					clientOptionsModule: './src/config/docsearch.ts',
+   				}),
+   			],
+   		}),
+   	],
+   });
+   ```
+
+</Steps>
+
+برای دیدن همه گزینه‌های پشتیبانی‌شده، [مرجع API کلاینت JavaScript در DocSearch](https://docsearch.algolia.com/docs/packages/js/api-reference/) را ببینید.
+
+#### ترجمه رابط کاربری DocSearch
+
+DocSearch به‌طور پیش‌فرض فقط متن‌های انگلیسی برای رابط کاربری دارد.
+با [سیستم چندزبانگی](/fa/guides/i18n/#translate-starlights-ui) داخلی Starlight، ترجمه رابط پنجره جست‌وجو را برای زبان خود اضافه کنید.
+
+import DocSearchUIStringsList from '~/components/docsearch-ui-strings-list.astro';
+
+<Steps>
+
+1. تعریف مجموعه محتوای `i18n` در Starlight را در فایل `src/content.config.ts` با اسکیمای DocSearch گسترش دهید:
+
+   ```js ins={5} ins=/{ extend: .+ }/
+   // src/content.config.ts
+   import { defineCollection } from 'astro:content';
+   import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
+   import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
+   import { docSearchI18nSchema } from '@astrojs/starlight-docsearch/schema';
+
+   export const collections = {
+   	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
+   	i18n: defineCollection({
+   		loader: i18nLoader(),
+   		schema: i18nSchema({ extend: docSearchI18nSchema() }),
+   	}),
+   };
+   ```
+
+2. ترجمه‌ها را به فایل‌های JSON در `src/content/i18n/` اضافه کنید.
+
+   <DocSearchUIStringsList title="مقدارهای پیش‌فرض انگلیسی که DocSearch استفاده می‌کند" />
+
+   وقتی Ask AI فعال است، متن راهنمای (placeholder) پنجره DocSearch به‌جای [متن رابط `search.label`](/fa/guides/i18n/#translate-starlights-ui) در Starlight، عبارت `Search docs or ask AI a question` را نشان می‌دهد. این متن را با کلید `docsearch.searchBox.placeholderText` ترجمه کنید.
+
+</Steps>
+
+### سرویس‌های جست‌وجوی ساخته جامعه
+
+[افزونه‌های جامعه (community plugins)](/fa/resources/plugins/#community-plugins) هم می‌توانند جایگزین‌هایی برای Pagefind، سرویس جست‌وجوی داخلی Starlight، ارائه دهند.
+
+#### Typesense DocSearch
+
+افزونه جامعه [Starlight DocSearch Typesense](https://starlight-docsearch.typesense.org/) یک جایگزین متن‌باز و قابل میزبانی روی سرور خودتان (self-hosted) است که رابط [DocSearch](https://github.com/typesense/typesense-docsearch.js) را با بک‌اند [Typesense](https://typesense.org/) ترکیب می‌کند.
+
+برای یادگیری روش استفاده از آن در پروژه، راهنمای [«Getting Started»](https://starlight-docsearch.typesense.org/getting-started/) را در مستندات Starlight DocSearch Typesense ببینید.

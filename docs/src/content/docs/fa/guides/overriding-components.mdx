@@ -1,0 +1,148 @@
+---
+title: بازنویسی کامپوننت‌ها
+description: یاد بگیرید چطور کامپوننت‌های داخلی Starlight را بازنویسی (override) کنید تا عنصرهای سفارشی به رابط کاربری وب‌سایت مستندات خود اضافه کنید.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+رابط کاربری و گزینه‌های پیکربندی پیش‌فرض Starlight طوری طراحی شده‌اند که انعطاف‌پذیر باشند و برای انواع محتوا کار کنند. بخش زیادی از ظاهر پیش‌فرض Starlight را می‌توان با [CSS](/fa/guides/css-and-tailwind/) و [گزینه‌های پیکربندی](/fa/guides/customization/) سفارشی کرد.
+
+وقتی به چیزی بیشتر از امکانات آماده نیاز دارید، Starlight به شما اجازه می‌دهد کامپوننت‌های سفارشی خودتان را بسازید تا کامپوننت‌های پیش‌فرض آن را گسترش دهید یا بازنویسی (override، یعنی به‌طور کامل جایگزین) کنید.
+
+## چه زمانی بازنویسی کنیم
+
+بازنویسی کامپوننت‌های پیش‌فرض Starlight در این موارد مفید است:
+
+- می‌خواهید ظاهر بخشی از رابط کاربری Starlight را طوری تغییر دهید که با [CSS سفارشی](/fa/guides/css-and-tailwind/) ممکن نیست.
+- می‌خواهید رفتار بخشی از رابط کاربری Starlight را تغییر دهید.
+- می‌خواهید رابط کاربری اضافه‌ای در کنار رابط کاربری فعلی Starlight اضافه کنید.
+
+## روش بازنویسی
+
+<Steps>
+
+1. کامپوننتی از Starlight را که می‌خواهید بازنویسی کنید انتخاب کنید.
+   فهرست کامل کامپوننت‌ها را در [مرجع بازنویسی‌ها](/fa/reference/overrides/) پیدا می‌کنید.
+
+   :::tip
+   مطمئن نیستید کدام کامپوننت را باید بازنویسی کنید؟ با [نقشه تعاملی بازنویسی‌های Starlight](https://starlight-overrides-map.netlify.app/) نام کامپوننت‌های رابط کاربری Starlight را پیدا کنید.
+   :::
+
+   این مثال کامپوننت [`SocialIcons`](/fa/reference/overrides/#socialicons) در نوار ناوبری صفحه را بازنویسی می‌کند.
+
+2. یک کامپوننت Astro بسازید که جایگزین کامپوننت Starlight شود.
+   این مثال یک لینک تماس رندر می‌کند.
+
+   ```astro
+   ---
+   // src/components/EmailLink.astro
+
+   const email = 'houston@example.com';
+   ---
+
+   <a href=`mailto:${email}`>به من ایمیل بزنید</a>
+   ```
+
+3. در گزینه پیکربندی [`components`](/fa/reference/configuration/#components) در فایل `astro.config.mjs` به Starlight بگویید از کامپوننت سفارشی شما استفاده کند:
+
+   ```js {9-12}
+   // astro.config.mjs
+   import { defineConfig } from 'astro/config';
+   import starlight from '@astrojs/starlight';
+
+   export default defineConfig({
+   	integrations: [
+   		starlight({
+   			title: 'مستندات من با بازنویسی‌ها',
+   			components: {
+   				// بازنویسی کامپوننت پیش‌فرض `SocialIcons`.
+   				SocialIcons: './src/components/EmailLink.astro',
+   			},
+   		}),
+   	],
+   });
+   ```
+
+</Steps>
+
+## استفاده دوباره از یک کامپوننت داخلی
+
+می‌توانید با کامپوننت‌های پیش‌فرض رابط کاربری Starlight همان‌طور کار کنید که با کامپوننت‌های خودتان کار می‌کنید: آن‌ها را در کامپوننت‌های سفارشی خود import و رندر کنید. به این ترتیب می‌توانید همه رابط کاربری پایه Starlight را در طراحی خود نگه دارید و در کنار آن، رابط کاربری اضافه‌ای هم داشته باشید.
+
+مثال زیر یک کامپوننت سفارشی را نشان می‌دهد که یک لینک ایمیل را همراه با کامپوننت پیش‌فرض `SocialIcons` رندر می‌کند:
+
+```astro {3,7}
+---
+// src/components/EmailLink.astro
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+---
+
+<a href="mailto:houston@example.com">به من ایمیل بزنید</a>
+<Default><slot /></Default>
+```
+
+وقتی یک کامپوننت داخلی را داخل یک کامپوننت سفارشی رندر می‌کنید، یک [`<slot />`](https://docs.astro.build/en/basics/astro-components/#slots) داخل کامپوننت پیش‌فرض قرار دهید. این کار مطمئن می‌شود که اگر عنصرهای فرزندی (child) به کامپوننت داده شود، Astro بداند آن‌ها را کجا رندر کند.
+
+اگر از کامپوننت‌های [`PageFrame`](/fa/reference/overrides/#pageframe) یا [`TwoColumnContent`](/fa/reference/overrides/#twocolumncontent) دوباره استفاده می‌کنید که [slotهای نام‌دار (named slots)](https://docs.astro.build/en/basics/astro-components/#named-slots) دارند، باید این slotها را هم [منتقل کنید](https://docs.astro.build/en/basics/astro-components/#transferring-slots).
+
+مثال زیر یک کامپوننت سفارشی را نشان می‌دهد که از کامپوننت `TwoColumnContent` دوباره استفاده می‌کند؛ این کامپوننت یک slot نام‌دار اضافه به نام `right-sidebar` دارد که باید منتقل شود:
+
+```astro {8}
+---
+// src/components/CustomContent.astro
+import Default from '@astrojs/starlight/components/TwoColumnContent.astro';
+---
+
+<Default>
+	<slot />
+	<slot name="right-sidebar" slot="right-sidebar" />
+</Default>
+```
+
+## استفاده از داده‌های صفحه
+
+وقتی یک کامپوننت Starlight را بازنویسی می‌کنید، به شیء سراسری [`starlightRoute`](/fa/guides/route-data/) دسترسی دارید که همه داده‌های صفحه فعلی را در خود دارد.
+با این مقدارها می‌توانید نحوه رندر شدن قالب کامپوننت خود را کنترل کنید.
+
+در مثال زیر، یک کامپوننت جایگزین برای [`PageTitle`](/fa/reference/overrides/#pagetitle) عنوان صفحه فعلی را، همان‌طور که در frontmatter محتوا تعیین شده، نمایش می‌دهد:
+
+```astro {4} "{title}"
+---
+// src/components/Title.astro
+
+const { title } = Astro.locals.starlightRoute.entry.data;
+---
+
+<h1 id="_top">{title}</h1>
+
+<style>
+	h1 {
+		font-family: 'Comic Sans';
+	}
+</style>
+```
+
+درباره همه ویژگی‌های موجود در [مرجع داده‌های مسیر (Route Data)](/fa/reference/route-data/) بیشتر بخوانید.
+
+### بازنویسی فقط در صفحه‌های مشخص
+
+بازنویسی کامپوننت‌ها روی همه صفحه‌ها اعمال می‌شود. اما می‌توانید با مقدارهای `starlightRoute` به‌صورت شرطی رندر کنید و تعیین کنید چه زمانی رابط کاربری سفارشی شما، چه زمانی رابط کاربری پیش‌فرض Starlight، یا حتی چه زمانی چیزی کاملاً متفاوت نمایش داده شود.
+
+در مثال زیر، کامپوننتی که [`Footer`](/fa/reference/overrides/#footer-1) در Starlight را بازنویسی می‌کند، فقط در صفحه اصلی عبارت «ساخته‌شده با Starlight 🌟» را نشان می‌دهد و در بقیه صفحه‌ها فوتر پیش‌فرض را نمایش می‌دهد:
+
+```astro
+---
+// src/components/ConditionalFooter.astro
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const isHomepage = Astro.locals.starlightRoute.id === '';
+---
+
+{isHomepage ? (
+	<footer>ساخته‌شده با Starlight 🌟</footer>
+) : (
+	<Default><slot /></Default>
+)}
+```
+
+درباره رندر شرطی در [راهنمای سینتکس قالب در Astro](https://docs.astro.build/en/basics/astro-syntax/#dynamic-html) بیشتر بخوانید.
