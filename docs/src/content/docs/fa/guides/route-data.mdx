@@ -1,0 +1,139 @@
+---
+title: داده‌های مسیر
+description: یاد بگیرید مدل داده صفحه در Starlight چطور برای رندر صفحه‌ها استفاده می‌شود و چطور می‌توانید آن را سفارشی کنید.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+وقتی Starlight یک صفحه از مستندات شما را رندر می‌کند، ابتدا یک شیء داده مسیر (route data) می‌سازد که محتوای آن صفحه را توصیف می‌کند.
+این راهنما توضیح می‌دهد که داده‌های مسیر چطور ساخته می‌شوند، چطور از آن‌ها استفاده کنید و چطور با سفارشی کردن آن‌ها رفتار پیش‌فرض Starlight را تغییر دهید.
+
+فهرست کامل ویژگی‌های موجود را در [«مرجع داده‌های مسیر»](/fa/reference/route-data/) ببینید.
+
+## داده‌های مسیر چیست؟
+
+داده‌های مسیر در Starlight یک شیء است که همه اطلاعات لازم برای رندر یک صفحه را در خود دارد.
+این شیء هم اطلاعات صفحه فعلی را دارد و هم داده‌هایی که از پیکربندی Starlight شما ساخته می‌شوند.
+
+## استفاده از داده‌های مسیر
+
+همه کامپوننت‌های Starlight از داده‌های مسیر استفاده می‌کنند تا تصمیم بگیرند در هر صفحه چه چیزی رندر شود.
+برای مثال، رشته [`siteTitle`](/fa/reference/route-data/#sitetitle) برای نمایش عنوان وب‌سایت و آرایه [`sidebar`](/fa/reference/route-data/#sidebar) برای رندر نوار کناری سراسری استفاده می‌شود.
+
+در کامپوننت‌های Astro می‌توانید از طریق متغیر سراسری `Astro.locals.starlightRoute` به این داده‌ها دسترسی داشته باشید:
+
+```astro title="example.astro" {2}
+---
+const { siteTitle } = Astro.locals.starlightRoute;
+---
+
+<p>عنوان این وب‌سایت «{siteTitle}» است</p>
+```
+
+این کار برای مثال هنگام ساخت [بازنویسی کامپوننت‌ها (component overrides)](/fa/guides/overriding-components/) مفید است تا محتوایی را که نمایش می‌دهید سفارشی کنید.
+
+## سفارشی کردن داده‌های مسیر
+
+داده‌های مسیر در Starlight بدون هیچ پیکربندی‌ای کار می‌کنند.
+اما در کاربردهای پیشرفته، ممکن است بخواهید داده‌های مسیر را برای برخی یا همه صفحه‌ها سفارشی کنید تا نحوه نمایش وب‌سایت تغییر کند.
+
+این مفهوم شبیه [بازنویسی کامپوننت‌ها](/fa/guides/overriding-components/) است، با این تفاوت که به‌جای تغییر نحوه رندر داده‌ها توسط Starlight، خود داده‌هایی را که Starlight رندر می‌کند تغییر می‌دهید.
+
+### چه زمانی داده‌های مسیر را سفارشی کنیم
+
+سفارشی کردن داده‌های مسیر زمانی مفید است که بخواهید نحوه پردازش داده‌ها توسط Starlight را طوری تغییر دهید که با گزینه‌های پیکربندی موجود ممکن نیست.
+
+برای مثال، ممکن است بخواهید آیتم‌های نوار کناری را فیلتر کنید یا عنوان صفحه‌های مشخصی را تغییر دهید.
+برای چنین تغییراتی لازم نیست کامپوننت‌های پیش‌فرض Starlight را تغییر دهید؛ فقط داده‌هایی که به آن کامپوننت‌ها داده می‌شود تغییر می‌کند.
+
+### روش سفارشی کردن داده‌های مسیر
+
+می‌توانید داده‌های مسیر را با نوع خاصی از «middleware» سفارشی کنید.
+این یک تابع است که هر بار Starlight یک صفحه را رندر می‌کند فراخوانی می‌شود و می‌تواند مقدارهای شیء داده مسیر را تغییر دهد.
+
+<Steps>
+
+1. یک فایل جدید بسازید که با ابزار `defineRouteMiddleware()` در Starlight یک تابع `onRequest` را export کند:
+
+   ```ts
+   // src/routeData.ts
+   import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
+
+   export const onRequest = defineRouteMiddleware(() => {});
+   ```
+
+2. در فایل `astro.config.mjs` به Starlight بگویید فایل middleware داده‌های مسیر کجاست:
+
+   ```js ins={9}
+   // astro.config.mjs
+   import { defineConfig } from 'astro/config';
+   import starlight from '@astrojs/starlight';
+
+   export default defineConfig({
+   	integrations: [
+   		starlight({
+   			title: 'وب‌سایت مستندات دوست‌داشتنی من',
+   			routeMiddleware: './src/routeData.ts',
+   		}),
+   	],
+   });
+   ```
+
+3. تابع `onRequest` را طوری تغییر دهید که داده‌های مسیر را تغییر دهد.
+
+   اولین آرگومانی که middleware شما دریافت می‌کند، [شیء `context` در Astro](https://docs.astro.build/en/reference/api-reference/) است.
+   این شیء همه اطلاعات مربوط به رندر صفحه فعلی، از جمله URL فعلی و `locals`، را دارد.
+
+   در این مثال، با اضافه کردن یک علامت تعجب به انتهای عنوان هر صفحه، مستندات را هیجان‌انگیزتر می‌کنیم.
+
+   ```ts
+   // src/routeData.ts
+   import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
+
+   export const onRequest = defineRouteMiddleware((context) => {
+   	// آیتم مجموعه محتوای این صفحه را بگیر.
+   	const { entry } = context.locals.starlightRoute;
+   	// یک علامت تعجب به عنوان اضافه کن.
+   	entry.data.title = entry.data.title + '!';
+   });
+   ```
+
+</Steps>
+
+#### چند middleware برای مسیر
+
+Starlight از چند middleware هم پشتیبانی می‌کند.
+برای اضافه کردن بیش از یک middleware، مقدار `routeMiddleware` را یک آرایه از مسیرها قرار دهید:
+
+```js {9}
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+	integrations: [
+		starlight({
+			title: 'وب‌سایت من با چند middleware',
+			routeMiddleware: ['./src/middleware-one.ts', './src/middleware-two.ts'],
+		}),
+	],
+});
+```
+
+#### صبر کردن برای middlewareهای بعدی
+
+برای اینکه قبل از اجرای کد خود صبر کنید تا middlewareهای بعدی در زنجیره اجرا شوند، می‌توانید callback `next()` را که به‌عنوان آرگومان دوم به تابع middleware داده می‌شود await کنید.
+این کار برای مثال زمانی مفید است که بخواهید قبل از اعمال تغییرات، صبر کنید تا middleware یک افزونه اجرا شود.
+
+```ts "next" "await next();"
+// src/routeData.ts
+import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
+
+export const onRequest = defineRouteMiddleware(async (context, next) => {
+	// صبر کن تا middlewareهای بعدی اجرا شوند.
+	await next();
+	// داده‌های مسیر را تغییر بده.
+	const { entry } = context.locals.starlightRoute;
+	entry.data.title = entry.data.title + '!';
+});
+```

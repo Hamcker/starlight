@@ -1,0 +1,408 @@
+---
+title: چندزبانگی (i18n)
+description: یاد بگیرید چطور وب‌سایت Starlight خود را برای پشتیبانی از چند زبان پیکربندی کنید.
+---
+
+import { FileTree, Steps } from '@astrojs/starlight/components';
+
+Starlight به‌صورت داخلی از وب‌سایت‌های چندزبانه پشتیبانی می‌کند؛ از جمله مسیریابی، محتوای جایگزین (fallback) و پشتیبانی کامل از زبان‌های راست‌به‌چپ (RTL).
+
+## پیکربندی چندزبانگی
+
+<Steps>
+
+1. با دادن [`locales`](/fa/reference/configuration/#locales) و [`defaultLocale`](/fa/reference/configuration/#defaultlocale) به integration مربوط به Starlight، زبان‌هایی را که پشتیبانی می‌کنید به آن معرفی کنید:
+
+   ```js {9-26}
+   // astro.config.mjs
+   import { defineConfig } from 'astro/config';
+   import starlight from '@astrojs/starlight';
+
+   export default defineConfig({
+   	integrations: [
+   		starlight({
+   			title: 'My Docs',
+   			// انگلیسی را زبان پیش‌فرض این وب‌سایت قرار بده.
+   			defaultLocale: 'en',
+   			locales: {
+   				// مستندات انگلیسی در `src/content/docs/en/`
+   				en: {
+   					label: 'English',
+   				},
+   				// مستندات چینی ساده‌شده در `src/content/docs/zh-cn/`
+   				'zh-cn': {
+   					label: '简体中文',
+   					lang: 'zh-CN',
+   				},
+   				// مستندات عربی در `src/content/docs/ar/`
+   				ar: {
+   					label: 'العربية',
+   					dir: 'rtl',
+   				},
+   			},
+   		}),
+   	],
+   });
+   ```
+
+   `defaultLocale` برای محتوای جایگزین و برچسب‌های رابط کاربری استفاده می‌شود؛ پس زبانی را انتخاب کنید که به احتمال زیاد محتوا را اول با آن می‌نویسید، یا از قبل محتوایی به آن زبان دارید.
+
+2. برای هر زبان یک پوشه در `src/content/docs/` بسازید.
+   برای مثال، برای پیکربندی بالا این پوشه‌ها را بسازید:
+
+   <FileTree>
+
+   - src/
+     - content/
+       - docs/
+         - ar/
+         - en/
+         - zh-cn/
+
+   </FileTree>
+
+3. حالا می‌توانید فایل‌های محتوا را در پوشه‌های زبان‌ها اضافه کنید. برای اینکه صفحه‌های زبان‌های مختلف به هم مرتبط شوند و از همه قابلیت‌های چندزبانگی Starlight (مثل محتوای جایگزین، پیام‌های وضعیت ترجمه و غیره) استفاده کنید، از نام فایل یکسان استفاده کنید.
+
+   برای مثال، `ar/index.md` و `en/index.md` را بسازید تا به‌ترتیب صفحه اصلی عربی و انگلیسی باشند.
+
+</Steps>
+
+برای سناریوهای پیشرفته‌تر، Starlight از پیکربندی چندزبانگی با گزینه [`i18n` در پیکربندی Astro](https://docs.astro.build/en/guides/internationalization/#configure-i18n-routing) هم پشتیبانی می‌کند.
+
+### استفاده از زبان ریشه (root)
+
+می‌توانید از یک زبان «ریشه» (root) استفاده کنید تا یک زبان بدون پیشوند زبان در مسیر آدرس ارائه شود. برای مثال، اگر انگلیسی زبان ریشه شما باشد، مسیر یک صفحه انگلیسی به‌جای `/en/about` به‌شکل `/about` خواهد بود.
+
+برای تعیین زبان ریشه، از کلید `root` در پیکربندی `locales` استفاده کنید. اگر زبان ریشه، زبان پیش‌فرض محتوای شما هم هست، `defaultLocale` را حذف کنید یا آن را برابر `'root'` قرار دهید.
+
+```js {9,11-14}
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+	integrations: [
+		starlight({
+			title: 'My Docs',
+			defaultLocale: 'root', // اختیاری
+			locales: {
+				root: {
+					label: 'English',
+					lang: 'en', // برای زبان ریشه، lang الزامی است
+				},
+				'zh-cn': {
+					label: '简体中文',
+					lang: 'zh-CN',
+				},
+			},
+		}),
+	],
+});
+```
+
+وقتی از زبان `root` استفاده می‌کنید، صفحه‌های آن زبان را به‌جای یک پوشه جداگانه، مستقیماً در `src/content/docs/` قرار دهید. برای مثال، با پیکربندی بالا، فایل‌های صفحه اصلی انگلیسی و چینی این‌ها هستند:
+
+<FileTree>
+
+- src/
+  - content/
+    - docs/
+      - **index.md**
+      - zh-cn/
+        - **index.md**
+
+</FileTree>
+
+#### وب‌سایت‌های تک‌زبانه
+
+Starlight به‌طور پیش‌فرض یک وب‌سایت تک‌زبانه (انگلیسی) است. برای ساخت یک وب‌سایت تک‌زبانه به زبانی دیگر، آن زبان را در پیکربندی `locales` به‌عنوان `root` تعیین کنید:
+
+```diff lang="js" {10-13}
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+	integrations: [
+		starlight({
+			title: 'My Docs',
+			locales: {
+				root: {
+					label: '简体中文',
+					lang: 'zh-CN',
+				},
+			},
+		}),
+	],
+});
+```
+
+به این ترتیب می‌توانید زبان پیش‌فرض Starlight را تغییر دهید، بدون اینکه قابلیت‌های دیگر وب‌سایت‌های چندزبانه، مثل انتخابگر زبان، فعال شوند.
+
+## محتوای جایگزین
+
+Starlight انتظار دارد که برای همه زبان‌ها صفحه‌های معادل بسازید. برای مثال، اگر یک فایل `en/about.md` دارید، برای هر زبان دیگری که پشتیبانی می‌کنید هم یک `about.md` بسازید. به این ترتیب Starlight می‌تواند برای صفحه‌هایی که هنوز ترجمه نشده‌اند، به‌طور خودکار محتوای جایگزین (fallback) نمایش دهد.
+
+اگر هنوز ترجمه‌ای برای یک زبان وجود نداشته باشد، Starlight محتوای آن صفحه را به زبان پیش‌فرض (که با `defaultLocale` تعیین شده) به خواننده نشان می‌دهد. برای مثال، اگر هنوز نسخه فرانسوی صفحه About را نساخته‌اید و زبان پیش‌فرض شما انگلیسی است، بازدیدکنندگان `/fr/about` محتوای انگلیسی `/en/about` را همراه با پیامی می‌بینند که می‌گوید این صفحه هنوز ترجمه نشده است. این کار به شما کمک می‌کند محتوا را اول به زبان پیش‌فرض اضافه کنید و بعد، هر وقت مترجم‌ها وقت داشتند، آن را کم‌کم ترجمه کنید.
+
+## ترجمه عنوان وب‌سایت
+
+Starlight به‌طور پیش‌فرض برای همه زبان‌ها از یک عنوان وب‌سایت استفاده می‌کند.
+اگر لازم است عنوان را برای هر زبان سفارشی کنید، می‌توانید در گزینه‌های Starlight یک شیء به [`title`](/fa/reference/configuration/#title-required) بدهید:
+
+```diff lang="js"
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+	integrations: [
+		starlight({
+-			title: 'My Docs',
++			title: {
++				en: 'My Docs',
++				'zh-CN': '我的文档',
++			},
+			defaultLocale: 'en',
+			locales: {
+				en: { label: 'English' },
+				'zh-cn': { label: '简体中文', lang: 'zh-CN' },
+			},
+		}),
+	],
+});
+```
+
+## ترجمه رابط کاربری Starlight
+
+import LanguagesList from '~/components/languages-list.astro';
+import UIStringsList from '~/components/ui-strings-list.astro';
+
+Starlight علاوه بر میزبانی فایل‌های محتوای ترجمه‌شده، به شما اجازه می‌دهد متن‌های پیش‌فرض رابط کاربری (مثلاً عنوان «در این صفحه» در فهرست مطالب) را هم ترجمه کنید تا خوانندگان کل وب‌سایت را به زبان انتخاب‌شده ببینند.
+
+متن‌های ترجمه‌شده رابط کاربری برای زبان‌های <LanguagesList /> به‌صورت آماده ارائه می‌شوند،
+و از [مشارکت برای اضافه کردن زبان‌های پیش‌فرض
+بیشتر](https://github.com/withastro/starlight/blob/main/CONTRIBUTING.md) استقبال می‌کنیم.
+
+می‌توانید از طریق مجموعه داده `i18n` برای زبان‌های دیگری که پشتیبانی می‌کنید ترجمه ارائه دهید، یا برچسب‌های پیش‌فرض ما را بازنویسی کنید.
+
+<Steps>
+
+1. اگر مجموعه داده `i18n` هنوز در `src/content.config.ts` پیکربندی نشده، آن را پیکربندی کنید:
+
+   ```diff lang="js" ins=/, (i18nLoader|i18nSchema)/
+   // src/content.config.ts
+   import { defineCollection } from 'astro:content';
+   import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
+   import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
+
+   export const collections = {
+   	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
+   +	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
+   };
+   ```
+
+2. برای هر زبان اضافه‌ای که می‌خواهید برای آن ترجمه رابط کاربری ارائه دهید، یک فایل JSON در `src/content/i18n/` بسازید.
+   برای مثال، این ساختار فایل‌های ترجمه عربی و چینی ساده‌شده را اضافه می‌کند:
+
+   <FileTree>
+
+   - src/
+     - content/
+       - i18n/
+         - ar.json
+         - zh-CN.json
+
+   </FileTree>
+
+3. ترجمه کلیدهایی را که می‌خواهید ترجمه کنید به فایل‌های JSON اضافه کنید. فقط مقدارها را ترجمه کنید و کلیدها را انگلیسی نگه دارید (مثلاً `"search.label": "جست‌وجو"`).
+
+   این‌ها مقدارهای پیش‌فرض انگلیسی برای متن‌هایی هستند که همراه Starlight ارائه می‌شوند:
+
+   <UIStringsList />
+
+   بلوک‌های کد در Starlight با کتابخانه [Expressive Code](https://expressive-code.com/) کار می‌کنند.
+   می‌توانید ترجمه متن‌های رابط کاربری آن را در همان فایل JSON با کلیدهای `expressiveCode` تعیین کنید:
+
+   ```json
+   {
+   	"expressiveCode.copyButtonCopied": "کپی شد!",
+   	"expressiveCode.copyButtonTooltip": "کپی در کلیپ‌بورد",
+   	"expressiveCode.terminalWindowFallbackTitle": "پنجره ترمینال"
+   }
+   ```
+
+   پنجره جست‌وجوی Starlight با کتابخانه [Pagefind](https://pagefind.app/) کار می‌کند.
+   می‌توانید ترجمه رابط کاربری Pagefind را در همان فایل JSON با کلیدهای `pagefind` تعیین کنید:
+
+   ```json
+   {
+   	"pagefind.clear_search": "پاک کردن",
+   	"pagefind.load_more": "نمایش نتایج بیشتر",
+   	"pagefind.search_label": "جست‌وجو در این وب‌سایت",
+   	"pagefind.filters_label": "فیلترها",
+   	"pagefind.zero_results": "نتیجه‌ای برای [SEARCH_TERM] پیدا نشد",
+   	"pagefind.many_results": "[COUNT] نتیجه برای [SEARCH_TERM]",
+   	"pagefind.one_result": "[COUNT] نتیجه برای [SEARCH_TERM]",
+   	"pagefind.alt_search": "نتیجه‌ای برای [SEARCH_TERM] پیدا نشد. به‌جای آن نتایج [DIFFERENT_TERM] نمایش داده می‌شود",
+   	"pagefind.search_suggestion": "نتیجه‌ای برای [SEARCH_TERM] پیدا نشد. یکی از این جست‌وجوها را امتحان کنید:",
+   	"pagefind.searching": "در حال جست‌وجوی [SEARCH_TERM]..."
+   }
+   ```
+
+ </Steps>
+
+### گسترش اسکیمای ترجمه
+
+با تنظیم `extend` در گزینه‌های `i18nSchema()`، کلیدهای سفارشی به دیکشنری‌های ترجمه وب‌سایت اضافه کنید.
+در مثال زیر، یک کلید جدید و اختیاری به نام `custom.label` به کلیدهای پیش‌فرض اضافه می‌شود:
+
+```diff lang="js"
+// src/content.config.ts
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
+import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
+import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
+
+export const collections = {
+	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
+	i18n: defineCollection({
+		loader: i18nLoader(),
+		schema: i18nSchema({
++			extend: z.object({
++				'custom.label': z.string().optional(),
++			}),
+		}),
+	}),
+};
+```
+
+درباره اسکیمای مجموعه‌های محتوا در بخش [«Defining a collection schema»](https://docs.astro.build/en/guides/content-collections/#defining-the-collection-schema) در مستندات Astro بیشتر بخوانید.
+
+## استفاده از ترجمه‌های رابط کاربری
+
+می‌توانید به [متن‌های داخلی رابط کاربری Starlight](#ترجمه-رابط-کاربری-starlight) و همچنین متن‌های [تعریف‌شده توسط کاربر](#گسترش-اسکیمای-ترجمه) و [ارائه‌شده توسط افزونه‌ها](/fa/reference/plugins/#injecttranslations) از طریق یک API یکپارچه دسترسی داشته باشید که با [i18next](https://www.i18next.com/) کار می‌کند.
+این API از قابلیت‌هایی مثل [جای‌گذاری مقدار (interpolation)](https://www.i18next.com/translation-function/interpolation) و [جمع‌بستن (pluralization)](https://www.i18next.com/translation-function/plurals) پشتیبانی می‌کند.
+
+در کامپوننت‌های Astro، این API به‌عنوان بخشی از [شیء سراسری `Astro`](https://docs.astro.build/en/reference/api-reference/#locals) و با نام `Astro.locals.t` در دسترس است:
+
+```astro title="example.astro"
+<p dir={Astro.locals.t.dir()}>{Astro.locals.t('404.text')}</p>
+```
+
+همچنین می‌توانید از این API در [endpointها](https://docs.astro.build/en/guides/endpoints/) استفاده کنید؛ جایی که شیء `locals` بخشی از [context مربوط به endpoint](https://docs.astro.build/en/reference/api-reference/#locals) است:
+
+```ts title="src/pages/404.ts"
+export const GET = (context) => {
+	return new Response(context.locals.t('404.text'));
+};
+```
+
+در یک افزونه Starlight، می‌توانید با تابع کمکی [`useTranslations()`](/fa/reference/plugins/#usetranslations) برای یک زبان مشخص به این API دسترسی داشته باشید.
+برای اطلاعات بیشتر، [مرجع افزونه‌ها](/fa/reference/plugins/) را ببینید.
+
+### رندر یک متن رابط کاربری
+
+متن‌های رابط کاربری را با تابع `locals.t()` رندر کنید.
+این تابع نمونه‌ای از تابع `t()` در i18next است که کلید متن را به‌عنوان آرگومان اول می‌گیرد و ترجمه مربوط به زبان فعلی را برمی‌گرداند.
+
+برای مثال، فرض کنید یک فایل ترجمه سفارشی با این محتوا دارید:
+
+```json title="src/content/i18n/en.json"
+{
+	"link.astro": "Astro documentation",
+	"link.astro.custom": "Astro documentation for {{feature}}"
+}
+```
+
+متن اول را می‌توان با دادن `'link.astro'` به تابع `t()` رندر کرد:
+
+```astro /{(.+)}/
+<!-- src/components/Example.astro -->
+<a href="https://docs.astro.build/">{Astro.locals.t('link.astro')}</a>
+<!-- خروجی: <a href="...">Astro documentation</a> -->
+```
+
+متن دوم از [سینتکس جای‌گذاری](https://www.i18next.com/translation-function/interpolation) در i18next برای جای‌نگهدار `{{feature}}` استفاده می‌کند.
+مقدار `feature` باید در یک شیء گزینه‌ها که به‌عنوان آرگومان دوم به `t()` داده می‌شود تعیین شود:
+
+```astro {3}
+<!-- src/components/Example.astro -->
+<a href="https://docs.astro.build/en/guides/actions/">
+	{Astro.locals.t('link.astro.custom', { feature: 'Astro Actions' })}
+</a>
+<!-- خروجی: <a href="...">Astro documentation for Astro Actions</a> -->
+```
+
+برای اطلاعات بیشتر درباره استفاده از تابع `t()` همراه با جای‌گذاری، قالب‌بندی و موارد دیگر، [مستندات i18next](https://www.i18next.com/overview/api#t) را ببینید.
+
+### APIهای پیشرفته
+
+#### `t.all()`
+
+تابع `locals.t.all()` یک شیء برمی‌گرداند که همه متن‌های رابط کاربری موجود برای زبان فعلی را دارد.
+
+```astro
+---
+// src/components/Example.astro
+const allStrings = Astro.locals.t.all();
+//    ^
+//    {
+//      "skipLink.label": "Skip to content",
+//      "search.label": "Search",
+//      …
+//    }
+---
+```
+
+#### `t.exists()`
+
+برای بررسی وجود یک کلید ترجمه، از تابع `locals.t.exists()` استفاده کنید و کلید ترجمه را به‌عنوان آرگومان اول به آن بدهید.
+اگر می‌خواهید وجود ترجمه را برای یک زبان مشخص بررسی کنید، یک آرگومان دوم اختیاری هم بدهید.
+
+```astro
+---
+// src/components/Example.astro
+const keyExists = Astro.locals.t.exists('a.key');
+//    ^ true
+const keyExistsInFrench = Astro.locals.t.exists('other.key', { lngs: ['fr'] });
+//    ^ false
+---
+```
+
+برای اطلاعات بیشتر، [مرجع `exists()` در مستندات i18next](https://www.i18next.com/overview/api#exists) را ببینید.
+
+#### `t.dir()`
+
+تابع `locals.t.dir()` جهت متن زبان فعلی یا یک زبان مشخص را برمی‌گرداند.
+
+```astro
+---
+// src/components/Example.astro
+const currentDirection = Astro.locals.t.dir();
+//    ^
+//    'ltr'
+const arabicDirection = Astro.locals.t.dir('ar');
+//    ^
+//    'rtl'
+---
+```
+
+برای اطلاعات بیشتر، [مرجع `dir()` در مستندات i18next](https://www.i18next.com/overview/api#dir) را ببینید.
+
+## دسترسی به زبان فعلی
+
+در کامپوننت‌های `.astro` می‌توانید با [`Astro.currentLocale`](https://docs.astro.build/en/reference/api-reference/#currentlocale) زبان فعلی را بخوانید.
+
+مثال زیر زبان فعلی را می‌خواند و با تابع کمکی [`getRelativeLocaleUrl()`](https://docs.astro.build/en/reference/modules/astro-i18n/#getrelativelocaleurl) یک لینک به صفحه «درباره ما» به زبان فعلی می‌سازد:
+
+```astro
+---
+// src/components/AboutLink.astro
+import { getRelativeLocaleUrl } from 'astro:i18n';
+---
+
+<a href={getRelativeLocaleUrl(Astro.currentLocale ?? 'en', 'about')}
+	>درباره ما</a
+>
+```
