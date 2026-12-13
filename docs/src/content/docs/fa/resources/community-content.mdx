@@ -1,0 +1,273 @@
+---
+title: محتوای جامعه
+description: راهنماها، مقاله‌ها و ویدیوهای ساخته جامعه را کشف کنید که در یادگیری و ساختن با Starlight به شما کمک می‌کنند!
+---
+
+:::tip[محتوای خودتان را اضافه کنید!]
+محتوایی درباره Starlight ساخته‌اید؟
+یک PR باز کنید و لینک آن را به این صفحه اضافه کنید!
+:::
+
+import { CardGrid } from '@astrojs/starlight/components';
+import LinkCard from '~/components/link-card.astro';
+import ThirdPartyContent from '~/components/third-party-content.astro';
+
+## مقاله‌ها و نقدها
+
+این مجموعه‌ای از پست‌ها و مقاله‌هاست برای آشنایی بیشتر با Starlight و تجربه دیگران:
+
+<ThirdPartyContent>
+	<CardGrid>
+		<LinkCard
+			href="https://www.feelback.dev/blog/new-astro-starlight-integration/"
+			title="FeelBack"
+			description="یک سیستم دریافت بازخورد کاربران به صفحه‌های مستندات خود اضافه کنید."
+		/>
+		<LinkCard
+			href="https://devm.io/open-source/starlight-astro"
+			title="تولید وب‌سایت استاتیک با Starlight"
+			description="«در طراحی کامپوننت‌ها هیچ ایده‌ای خیلی بزرگ یا خیلی کوچک نیست» — گفت‌وگو با Chris Swithinbank، سرپرست Starlight"
+		/>
+		<LinkCard
+			href="https://frontendatscale.com/blog/hybrid-frontend-architecture/"
+			title="معماری فرانت‌اند ترکیبی با Astro و Starlight"
+			description="Maxi Ferreira و Ben Holmes با Starlight، TinaCMS و یک API Playground تعاملی همراه با احراز هویت، یک وب‌سایت مستندات می‌سازند."
+		/>
+		<LinkCard
+			href="https://www.olets.dev/posts/comparing-docs-site-builders-vuepress-vs-starlight/"
+			title="مقایسه ابزارهای ساخت وب‌سایت مستندات: VuePress در برابر Starlight"
+			description="این دو فریم‌ورک در مقایسه با هم چطور هستند؟"
+		/>
+		<LinkCard
+			href="https://astro.build/case-studies/wp-engine/"
+			title="مطالعه موردی: کاهش چشمگیر هزینه‌های توسعه"
+			description="WP Engine چطور با Starlight هزینه‌های توسعه را بیش از ۵۰٪ کاهش داد."
+		/>
+		<LinkCard
+			href="https://maciekpalmowski.dev/blog/building-a-documentation-site-using-astro-starlight/"
+			title="ساخت وب‌سایت مستندات با Astro Starlight"
+			description="Maciek Palmowski توضیح می‌دهد که Patchstack چطور مستندات خود را به Starlight منتقل کرد"
+		/>
+		<LinkCard
+			href="https://blog.cloudflare.com/open-source-all-the-way-down-upgrading-our-developer-documentation/"
+			title="متن‌باز از بالا تا پایین"
+			description="Cloudflare چطور با Starlight مستندات توسعه‌دهندگان خود را ارتقا داد."
+		/>
+		<LinkCard
+			href="https://starlight-changelog.netlify.app/"
+			title="Starlight Changelog"
+			description="همه نسخه‌های منتشرشده بسته @astrojs/starlight را در یک صفحه زیبا ببینید."
+		/>
+		<LinkCard
+			href="https://hideoo.dev/notes/contributing-to-starlight"
+			title="مشارکت در Starlight"
+			description="تجربه شخصی و پیشنهادهای من برای مشارکت در پروژه‌های متن‌بازی مثل Starlight."
+		/>
+	</CardGrid>
+</ThirdPartyContent>
+
+## دستورالعمل‌ها و راهنماها
+
+دستورالعمل‌ها (recipes) معمولاً راهنماهای کوتاه و متمرکزی هستند که خواننده را قدم‌به‌قدم تا ساختن یک نمونه کارا برای یک کار مشخص همراهی می‌کنند. دستورالعمل‌ها راه خوبی برای اضافه کردن قابلیت یا رفتار جدید به پروژه Starlight با دنبال کردن مراحل گام‌به‌گام هستند! راهنماهای دیگر ممکن است مفاهیم مربوط به یک موضوع، مثل استفاده از تصاویر یا کار با MDX، را توضیح دهند.
+
+محتوای ساخته جامعه را که کاربران Starlight نگهداری می‌کنند ببینید:
+
+<ThirdPartyContent>
+	<CardGrid>
+		<LinkCard
+			href="https://www.webpro.nl/scraps/versioned-docs-with-starlight-and-vercel"
+			title="مستندات نسخه‌بندی‌شده با Starlight و Vercel"
+			description="راهنمایی برای پیاده‌سازی نسخه‌های جداگانه مستندات برای هر نسخه اصلی (major) یک پروژه."
+		/>
+		<LinkCard
+			href="https://hideoo.dev/notes/starlight-heading-links"
+			title="افزودن لینک به سرتیترهای Starlight"
+			description="راهنمایی برای استفاده از یک افزونه rehype تا بتوانید لینک بخش‌های مشخصی از مستندات را به اشتراک بگذارید."
+		/>
+		<LinkCard
+			href="https://blog.otterlord.dev/posts/starlight-sponsors/"
+			title="افزودن حامیان (sponsors) به وب‌سایت Starlight"
+			description="راهنمایی برای پیاده‌سازی یک کامپوننت سفارشی حامیان در نوار کناری مستندات."
+		/>
+		<LinkCard
+			href="https://hideoo.dev/notes/starlight-og-images"
+			title="افزودن تصاویر Open Graph به Starlight"
+			description="راهنمایی برای ساخت تصاویر شبکه‌های اجتماعی و تگ‌های meta مربوط به آن‌ها برای صفحه‌ها."
+		/>
+		<LinkCard
+			href="https://hideoo.dev/notes/starlight-third-party-icon-sets"
+			title="استفاده از مجموعه آیکون‌های دیگران در Starlight"
+			description="راهنمایی برای استفاده از unplugin-icons تا آیکون‌های بیشتری در Starlight در دسترس باشد."
+		/>
+		<LinkCard
+			href="https://hideoo.dev/notes/starlight-custom-html-head"
+			title="ویرایش بخش head در HTML صفحه‌های Starlight"
+			description="یاد بگیرید چطور محتوای رایج head، مثل آنالیتیکس، فونت‌ها و اسکریپت‌ها را اضافه کنید."
+		/>
+		<LinkCard
+			href="https://dev.to/mrrobot/publishing-documentation-with-astro-starlight-691"
+			title="انتشار مستندات با Astro Starlight"
+			description="شروع کار با مستندات Starlight."
+		/>
+		<LinkCard
+			href="https://events-3bg.pages.dev/jotter/starlight/"
+			title="فعال کردن View Transitions"
+			description="پشتیبانی از view transitions، مسیریابی سمت کاربر و ناوبری شبیه SPA را به وب‌سایت مستندات Starlight اضافه کنید."
+		/>
+		<LinkCard
+			href="https://jamcomments.com/posts/structured-data-with-starlight"
+			title="افزودن داده‌های ساختاریافته به صفحه‌های Starlight"
+			description="یاد بگیرید چطور داده‌های ساختاریافته پویا با JSON-LD برای صفحه‌های مستندات بسازید."
+		/>
+		<LinkCard
+			href="https://starlight-examples.netlify.app/"
+			title="نمونه‌های Starlight"
+			description="مجموعه‌ای از نمونه‌های StackBlitz که روش‌های کاربردی انجام کارهای مختلف در وب‌سایت‌های مستندات Starlight را نشان می‌دهند."
+		/>
+		<LinkCard
+			href="https://hideoo.dev/notebooks/starlight-plugins-by-example"
+			title="افزونه‌های Starlight با مثال"
+			description="مجموعه‌ای از یادداشت‌ها و مثال‌ها درباره افزونه‌های Starlight و الگوهای رایج ساخت آن‌ها."
+		/>
+		<LinkCard
+			href="https://desired-state.leaflet.pub/3mpvd3fc4ss23"
+			title="افزودن نشانگر پیشرفت مطالعه"
+			description="ببینید چطور یک نوار افقی پیشرفت مطالعه به وب‌سایت Starlight اضافه کنید."
+		/>
+		<LinkCard
+			href="https://desired-state.leaflet.pub/3mpvca73jyk2x"
+			title="اعمال استایل سفارشی به نوار کناری Starlight"
+			description="استفاده از کمی CSS برای تنظیم فونت‌ها، رنگ‌ها و موارد دیگر در نوار کناری Starlight."
+		/>
+		<LinkCard
+			href="https://desired-state.leaflet.pub/3mpvcsbo2tk2x"
+			title="موضوعات Starlight: منوی کشویی در موبایل، فهرست در دسکتاپ"
+			description="دو افزونه را ترکیب کنید تا بهترین حالت هر دو را در دسکتاپ و موبایل داشته باشید."
+		/>
+		<LinkCard
+			href="https://desired-state.leaflet.pub/3mpvilyrxoc2f"
+			title="پردازش نوار کناری Starlight با middleware"
+			description="با route middleware ترتیب نوار کناری و برچسب گروه‌ها را کنترل کنید؛ با الهام از قراردادهای Nuxt Content."
+		/>
+		<LinkCard
+			href="https://hideoo.dev/notes/starlight-custom-social-links"
+			title="افزودن لینک‌های شبکه‌های اجتماعی با آیکون سفارشی به Starlight"
+			description="یاد بگیرید چطور برای لینک‌های شبکه‌های اجتماعی در header وب‌سایت Starlight از آیکون‌های سفارشی استفاده کنید."
+		/>
+		<LinkCard
+			href="https://hideoo.dev/notes/starlight-paste-images-with-visual-studio-code"
+			title="چسباندن تصویر در صفحه‌های Starlight با Visual Studio Code"
+			description="روند کار مستندات Starlight را با چسباندن تصویر در صفحه‌ها با Visual Studio Code بهتر کنید."
+		/>
+		<LinkCard
+			href="https://hideoo.dev/notes/starlight-add-diagrams-using-d2"
+			title="افزودن نمودار به مستندات Starlight با D2"
+			description="یاد بگیرید چطور با D2 نمودار به مستندات Starlight اضافه کنید."
+		/>
+		<LinkCard
+			href="https://hideoo.dev/notes/starlight-og-images-cloudinary-astro-sdk"
+			title="ساخت تصاویر Open Graph برای Starlight با Cloudinary Astro SDK"
+			description="یاد بگیرید چطور با Cloudinary Astro SDK برای وب‌سایت مستندات Starlight تصاویر Open Graph بسازید."
+		/>
+		<LinkCard
+			href="https://hideoo.dev/notes/starlight-list-recent-github-releases"
+			title="نمایش نسخه‌های اخیر GitHub در Starlight با Astro Content Layer API"
+			description="یاد بگیرید چطور با Astro Content Layer API فهرست نسخه‌های اخیر GitHub را در یک پروژه Starlight نمایش دهید."
+		/>
+		<LinkCard
+			href="https://hideoo.dev/notes/starlight-sitewide-banner"
+			title="افزودن بنر سراسری به Starlight"
+			description="یاد بگیرید چطور با قابلیت داخلی بنر صفحه در Starlight یک بنر برای کل وب‌سایت بسازید."
+		/>
+		<LinkCard
+			href="https://lirantal.com/blog/customizing-astro-starlight-sidebar-gated-content-auth"
+			title="سفارشی کردن نوار کناری Astro Starlight برای محتوای محدود با احراز هویت"
+			description="با Clerk و SSR از محتوای دوره خود محافظت کنید و فصل‌های نوار کناری Starlight را بر اساس ورود کاربر به‌صورت پویا پنهان یا نمایش دهید."
+		/>
+		<LinkCard
+			href="https://encatch.com/docs/integrations/documentation-platforms/astro-starlight"
+			title="جمع‌آوری بازخورد کاربران با Encatch"
+			description="بازخورد خواننده در صفحه، پیشنهاد ویرایش و گزارش مشکل را به مستندات Starlight اضافه کنید."
+		/>
+		<LinkCard
+			href="https://desired-state.leaflet.pub/3mpvjajgyo22v"
+			title="سفارشی کردن عنوان «Overview»"
+			description="اولین سرتیتر فهرست مطالب Starlight را با route middleware تغییر دهید."
+		/>
+	</CardGrid>
+</ThirdPartyContent>
+
+## محتوای ویدیویی
+
+ویدیوها و کانال‌هایی با محتوای Starlight، از جمله پخش زنده و محتوای آموزشی، را کشف کنید.
+
+import YouTubeGrid from '~/components/youtube-grid.astro';
+
+### ویدیوهای رسمی
+
+<YouTubeGrid
+	videos={[
+		{
+			href: 'https://www.youtube.com/watch?v=5u0Ds7wzUeI',
+			title: 'Starlight by Astro',
+			description: 'ویدیوی رسمی معرفی Starlight را ببینید',
+		},
+		{
+			href: 'https://www.youtube.com/watch?v=j8K-ESJF814',
+			title: 'One year of Starlight!',
+			description:
+				'Sarah درباره قالب مستندسازی Astro که جامعه آن را ساخته صحبت می‌کند',
+		},
+	]}
+/>
+
+### ویدیوها و پخش‌های زنده جامعه
+
+<ThirdPartyContent>
+	<YouTubeGrid
+		videos={[
+			{
+				href: 'https://www.youtube.com/shorts/zjOWezSzd18',
+				title: '🌟 SUB 1 MINUTE RUN',
+				description:
+					'ببینید Ben چطور در کمتر از یک دقیقه یک وب‌سایت Starlight راه‌اندازی می‌کند!',
+			},
+			{
+				href: 'https://www.youtube.com/watch?v=sF6UcV3moZg',
+				title: 'Building docs with Starlight and Astro',
+				description:
+					'ببینید Chris و Alex در برنامه Code with CodingCat.dev چطور Starlight را بررسی می‌کنند',
+			},
+			{
+				href: 'https://www.youtube.com/watch?v=sWkkHbwDeQc',
+				title: 'Astro Starlight',
+				description: 'معرفی Starlight در کمتر از یک دقیقه.',
+			},
+			{
+				href: 'https://www.youtube.com/watch?v=-Ki-1E5gNCk',
+				title:
+					'Astro Starlight Documentation Template (build custom app docs!)',
+				description:
+					'یک وب‌سایت جدید Starlight را در حدود ۵ دقیقه راه‌اندازی کنید',
+			},
+			{
+				href: 'https://www.youtube.com/watch?v=12o7WxjAxjM',
+				title: 'Include Starlight docs in a Next.js project with proxies',
+				description:
+					'Starlight را به‌عنوان یک پروژه در زیرپوشه یک وب‌سایت Next.js راه‌اندازی کنید',
+			},
+			{
+				href: 'https://www.youtube.com/watch?v=5pq80drDrNs',
+				title: "I Recreated Shadcn's Docs In 30 Minutes With This Amazing Tool",
+				description:
+					'در این ویدیو توضیح می‌دهم چه چیزی Starlight را این‌قدر جذاب می‌کند و چرا شاید بخواهید آن را در پروژه بعدی امتحان کنید.',
+			},
+			{
+				href: 'https://www.youtube.com/watch?v=Q1E4Gkt63ko',
+				title: 'Astro Starlight and emoji-blast with Chris Swithinbank',
+				description:
+					'Chris، سازنده Starlight (فریم‌ورکی روی فریم‌ورک Astro)، راه‌اندازی آن را برای یک وب‌سایت جدید emoji-blast به من نشان می‌دهد. 🌟 🎇',
+			},
+		]}
+	/>
+</ThirdPartyContent>
