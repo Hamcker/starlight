@@ -1,0 +1,474 @@
+---
+title: سفارشی‌سازی Starlight
+description: یاد بگیرید چطور با لوگو، فونت‌های سفارشی، طراحی صفحه فرود و امکانات دیگر، وب‌سایت Starlight را مال خودتان کنید.
+---
+
+import { Tabs, TabItem, FileTree, Steps } from '@astrojs/starlight/components';
+
+Starlight استایل و قابلیت‌های پیش‌فرض مناسبی دارد تا بتوانید بدون هیچ پیکربندی‌ای سریع شروع کنید.
+وقتی خواستید ظاهر و حس وب‌سایت Starlight خود را سفارشی کنید، این راهنما همه چیز را توضیح می‌دهد.
+
+## افزودن لوگو
+
+اضافه کردن یک لوگوی سفارشی به بالای وب‌سایت (header)، راهی سریع برای اضافه کردن هویت بصری (برند) خودتان به وب‌سایت Starlight است.
+
+<Steps>
+
+1. فایل تصویر لوگو را به پوشه `src/assets/` اضافه کنید:
+
+   <FileTree>
+
+   - src/
+     - assets/
+       - **my-logo.svg**
+     - content/
+   - astro.config.mjs
+
+   </FileTree>
+
+2. مسیر لوگو را به‌عنوان گزینه [`logo.src`](/fa/reference/configuration/#logo) در پیکربندی Starlight، در فایل `astro.config.mjs`، اضافه کنید:
+
+   ```diff lang="js"
+   // astro.config.mjs
+   import { defineConfig } from 'astro/config';
+   import starlight from '@astrojs/starlight';
+
+   export default defineConfig({
+   	integrations: [
+   		starlight({
+   			title: 'Docs With My Logo',
+   			logo: {
+   +				src: './src/assets/my-logo.svg',
+   			},
+   		}),
+   	],
+   });
+   ```
+
+</Steps>
+
+به‌طور پیش‌فرض، لوگو کنار `title` وب‌سایت نمایش داده می‌شود.
+اگر تصویر لوگو از قبل عنوان وب‌سایت را دارد، می‌توانید با تنظیم گزینه `replacesTitle` متن عنوان را از دید پنهان کنید.
+متن `title` همچنان برای صفحه‌خوان‌ها وجود دارد تا header دسترس‌پذیر بماند.
+
+```js {5}
+starlight({
+  title: 'Docs With My Logo',
+  logo: {
+    src: './src/assets/my-logo.svg',
+    replacesTitle: true,
+  },
+}),
+```
+
+### نسخه‌های روشن و تیره لوگو
+
+می‌توانید در حالت روشن و تیره، نسخه‌های متفاوتی از لوگو نمایش دهید.
+
+<Steps>
+
+1. برای هر نسخه یک فایل تصویر به `src/assets/` اضافه کنید:
+
+   <FileTree>
+
+   - src/
+     - assets/
+       - **light-logo.svg**
+       - **dark-logo.svg**
+     - content/
+   - astro.config.mjs
+
+   </FileTree>
+
+2. در فایل `astro.config.mjs`، به‌جای `src` مسیر نسخه‌های لوگو را در گزینه‌های `light` و `dark` قرار دهید:
+
+   ```diff lang="js"
+   starlight({
+     title: 'Docs With My Logo',
+     logo: {
+   +    light: './src/assets/light-logo.svg',
+   +    dark: './src/assets/dark-logo.svg',
+     },
+   }),
+   ```
+
+</Steps>
+
+## فعال کردن نقشه سایت (sitemap)
+
+Starlight به‌صورت داخلی از ساخت نقشه سایت (sitemap) پشتیبانی می‌کند. برای فعال کردن آن، آدرس وب‌سایت را در گزینه `site` در فایل `astro.config.mjs` قرار دهید:
+
+```js {4}
+// astro.config.mjs
+
+export default defineConfig({
+	site: 'https://stargazers.club',
+	integrations: [starlight({ title: 'Site with sitemap' })],
+});
+```
+
+روش [اضافه کردن لینک نقشه سایت به `robots.txt`](https://docs.astro.build/en/guides/integrations-guide/sitemap/#sitemap-link-in-robotstxt) را در مستندات Astro ببینید.
+
+## چیدمان صفحه
+
+صفحه‌های Starlight به‌طور پیش‌فرض از چیدمانی استفاده می‌کنند که یک نوار کناری ناوبری سراسری و یک فهرست مطالب برای نمایش سرتیترهای صفحه فعلی دارد.
+
+با قرار دادن [`template: splash`](/fa/reference/frontmatter/#template) در frontmatter یک صفحه، می‌توانید چیدمان عریض‌تری بدون نوارهای کناری داشته باشید.
+این چیدمان مخصوصاً برای صفحه‌های فرود (landing page) مناسب است و نمونه آن را در [صفحه اصلی همین وب‌سایت](/fa/) می‌بینید.
+
+```md {5}
+---
+# src/content/docs/index.md
+
+title: صفحه فرود من
+template: splash
+---
+```
+
+## فهرست مطالب
+
+Starlight در هر صفحه یک فهرست مطالب نمایش می‌دهد تا خوانندگان راحت‌تر به سرتیتر مورد نظر بروند.
+می‌توانید فهرست مطالب را به‌صورت سراسری در integration مربوط به Starlight، یا برای هر صفحه جداگانه در frontmatter، سفارشی یا حتی غیرفعال کنید.
+
+به‌طور پیش‌فرض، سرتیترهای `<h2>` و `<h3>` در فهرست مطالب می‌آیند. با گزینه‌های `minHeadingLevel` و `maxHeadingLevel` در [پیکربندی سراسری `tableOfContents`](/fa/reference/configuration/#tableofcontents) تعیین کنید که سرتیترهای چه سطح‌هایی در کل وب‌سایت نمایش داده شوند. برای تغییر این مقدارها در یک صفحه، ویژگی‌های متناظر [`tableOfContents` در frontmatter](/fa/reference/frontmatter/#tableofcontents) را اضافه کنید:
+
+<Tabs syncKey="config-type">
+  <TabItem label="Frontmatter">
+
+```md {4-6}
+---
+# src/content/docs/example.md
+title: صفحه‌ای که فهرست مطالب آن فقط سرتیترهای H2 را دارد
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 2
+---
+```
+
+  </TabItem>
+  <TabItem label="پیکربندی سراسری">
+
+```js {7}
+// astro.config.mjs
+
+defineConfig({
+	integrations: [
+		starlight({
+			title: 'Docs with custom table of contents config',
+			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 },
+		}),
+	],
+});
+```
+
+  </TabItem>
+</Tabs>
+
+برای غیرفعال کردن کامل فهرست مطالب، گزینه `tableOfContents` را برابر `false` قرار دهید:
+
+<Tabs syncKey="config-type">
+  <TabItem label="Frontmatter">
+
+```md {4}
+---
+# src/content/docs/example.md
+title: صفحه‌ای بدون فهرست مطالب
+tableOfContents: false
+---
+```
+
+  </TabItem>
+  <TabItem label="پیکربندی سراسری">
+
+```js {7}
+// astro.config.mjs
+
+defineConfig({
+	integrations: [
+		starlight({
+			title: 'Docs with table of contents disabled globally',
+			tableOfContents: false,
+		}),
+	],
+});
+```
+
+  </TabItem>
+</Tabs>
+
+## لینک‌های شبکه‌های اجتماعی
+
+Starlight به‌صورت داخلی امکان اضافه کردن لینک حساب‌های شبکه‌های اجتماعی به header وب‌سایت را از طریق گزینه [`social`](/fa/reference/configuration/#social) در integration مربوط به Starlight فراهم می‌کند.
+
+هر آیتم در آرایه `social` باید یک شیء با سه ویژگی باشد:
+
+- `icon`: یکی از [آیکون‌های داخلی](/fa/reference/icons/) Starlight؛ مثلاً `"github"`.
+- `label`: یک برچسب دسترس‌پذیر برای لینک؛ مثلاً `"GitHub"`.
+- `href`: آدرس (URL) لینک؛ مثلاً `"https://github.com/withastro/starlight"`.
+
+مثال زیر لینک‌هایی به چت Discord مربوط به Astro و مخزن (repository) Starlight در GitHub اضافه می‌کند:
+
+```js {9-16}
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+	integrations: [
+		starlight({
+			title: 'Docs With Social Links',
+			social: [
+				{ icon: 'discord', label: 'Discord', href: 'https://astro.build/chat' },
+				{
+					icon: 'github',
+					label: 'GitHub',
+					href: 'https://github.com/withastro/starlight',
+				},
+			],
+		}),
+	],
+});
+```
+
+## لینک‌های ویرایش
+
+Starlight می‌تواند در پایین هر صفحه یک لینک «ویرایش صفحه» نمایش دهد.
+به این ترتیب خواننده به‌راحتی فایلی را که برای بهبود مستندات باید ویرایش شود پیدا می‌کند.
+مخصوصاً در پروژه‌های متن‌باز، این کار می‌تواند جامعه کاربران را به مشارکت تشویق کند.
+
+برای فعال کردن لینک‌های ویرایش، در پیکربندی integration مربوط به Starlight، گزینه [`editLink.baseUrl`](/fa/reference/configuration/#editlink) را برابر آدرسی قرار دهید که برای ویرایش مخزن شما استفاده می‌شود.
+مقدار `editLink.baseUrl` به ابتدای مسیر صفحه فعلی اضافه می‌شود تا لینک کامل ویرایش ساخته شود.
+
+الگوهای رایج:
+
+- GitHub: `https://github.com/USER_NAME/REPO_NAME/edit/BRANCH_NAME/`
+- GitLab: `https://gitlab.com/USER_NAME/REPO_NAME/-/edit/BRANCH_NAME/`
+
+اگر پروژه Starlight شما در ریشه (root) مخزن نیست، مسیر پروژه را به انتهای آدرس پایه اضافه کنید.
+
+این مثال لینک ویرایش پیکربندی‌شده برای مستندات Starlight را نشان می‌دهد که در زیرپوشه `docs/` در شاخه `main` مخزن `withastro/starlight` در GitHub قرار دارد:
+
+```js {9-11}
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+	integrations: [
+		starlight({
+			title: 'Docs With Edit Links',
+			editLink: {
+				baseUrl: 'https://github.com/withastro/starlight/edit/main/docs/',
+			},
+		}),
+	],
+});
+```
+
+## صفحه ۴۰۴ سفارشی
+
+وب‌سایت‌های Starlight به‌طور پیش‌فرض یک صفحه ۴۰۴ ساده نمایش می‌دهند.
+می‌توانید با اضافه کردن یک فایل `404.md` (یا `404.mdx`) به پوشه `src/content/docs/` آن را سفارشی کنید:
+
+<FileTree>
+
+- src/
+  - content/
+    - docs/
+      - **404.md**
+      - index.md
+- astro.config.mjs
+
+</FileTree>
+
+در صفحه ۴۰۴ می‌توانید از همه روش‌های چیدمان و سفارشی‌سازی صفحه در Starlight استفاده کنید. برای مثال، صفحه ۴۰۴ پیش‌فرض از [قالب `splash`](#چیدمان-صفحه) و کامپوننت [`hero`](/fa/reference/frontmatter/#hero) در frontmatter استفاده می‌کند:
+
+```md {4,6-8}
+---
+# src/content/docs/404.md
+title: '404'
+template: splash
+editUrl: false
+hero:
+  title: '404'
+  tagline: صفحه پیدا نشد. آدرس را بررسی کنید یا از نوار جست‌وجو استفاده کنید.
+---
+```
+
+### غیرفعال کردن صفحه ۴۰۴ پیش‌فرض
+
+اگر پروژه شما به یک چیدمان ۴۰۴ کاملاً سفارشی نیاز دارد، می‌توانید یک مسیر `src/pages/404.astro` بسازید و با گزینه پیکربندی [`disable404Route`](/fa/reference/configuration/#disable404route) مسیر پیش‌فرض Starlight را غیرفعال کنید:
+
+```js {9}
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+	integrations: [
+		starlight({
+			title: 'Docs With Custom 404',
+			disable404Route: true,
+		}),
+	],
+});
+```
+
+## فونت‌های سفارشی
+
+Starlight به‌طور پیش‌فرض برای همه متن‌ها از فونت‌های sans-serif موجود روی دستگاه کاربر استفاده می‌کند.
+به این ترتیب مستندات سریع و با فونتی که کاربر با آن آشناست بارگذاری می‌شود، بدون اینکه برای دانلود فایل‌های بزرگ فونت پهنای باند اضافه‌ای لازم باشد.
+
+اگر لازم است یک فونت سفارشی به وب‌سایت Starlight اضافه کنید، می‌توانید فونت‌ها را برای استفاده در فایل‌های CSS سفارشی یا با هر [روش استایل‌دهی دیگر Astro](https://docs.astro.build/en/guides/styling/) راه‌اندازی کنید.
+
+### راه‌اندازی فونت‌ها
+
+اگر از قبل فایل‌های فونت دارید، [راهنمای راه‌اندازی فونت محلی](#راهاندازی-فایلهای-فونت-محلی) را دنبال کنید.
+برای استفاده از Google Fonts، [راهنمای راه‌اندازی Fontsource](#راهاندازی-فونت-از-fontsource) را دنبال کنید.
+
+#### راه‌اندازی فایل‌های فونت محلی
+
+<Steps>
+
+1. فایل‌های فونت را به پوشه `src/fonts/` اضافه کنید و یک فایل خالی `font-face.css` بسازید:
+
+   <FileTree>
+
+   - src/
+     - content/
+     - fonts/
+       - **CustomFont.woff2**
+       - **font-face.css**
+   - astro.config.mjs
+
+   </FileTree>
+
+2. برای هر فونت یک [تعریف `@font-face`](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face) در `src/fonts/font-face.css` اضافه کنید.
+   در تابع `url()` از مسیر نسبی فایل فونت استفاده کنید.
+
+   ```css
+   /* src/fonts/font-face.css */
+
+   @font-face {
+   	font-family: 'Custom Font';
+   	/* در `url()` از مسیر نسبی فایل فونت محلی استفاده کنید. */
+   	src: url('./CustomFont.woff2') format('woff2');
+   	font-weight: normal;
+   	font-style: normal;
+   	font-display: swap;
+   }
+   ```
+
+3. مسیر فایل `font-face.css` را به آرایه `customCss` در پیکربندی Starlight، در فایل `astro.config.mjs`، اضافه کنید:
+
+   ```diff lang="js"
+   // astro.config.mjs
+   import { defineConfig } from 'astro/config';
+   import starlight from '@astrojs/starlight';
+
+   export default defineConfig({
+   	integrations: [
+   		starlight({
+   			title: 'Docs With a Custom Typeface',
+   			customCss: [
+   +				// مسیر نسبی فایل CSS حاوی @font-face.
+   +				'./src/fonts/font-face.css',
+   			],
+   		}),
+   	],
+   });
+   ```
+
+</Steps>
+
+#### راه‌اندازی فونت از Fontsource
+
+پروژه [Fontsource](https://fontsource.org/) استفاده از Google Fonts و دیگر فونت‌های متن‌باز را ساده می‌کند.
+این پروژه برای هر فونت یک ماژول npm دارد که می‌توانید نصب کنید و فایل‌های CSS آماده‌ای هم برای اضافه کردن به پروژه ارائه می‌دهد.
+
+<Steps>
+
+1.  فونت مورد نظر را در [فهرست فونت‌های Fontsource](https://fontsource.org/) پیدا کنید.
+    این مثال از [IBM Plex Serif](https://fontsource.org/fonts/ibm-plex-serif) استفاده می‌کند.
+
+2.  بسته فونت انتخابی را نصب کنید.
+    نام بسته را می‌توانید با کلیک روی «Install» در صفحه فونت در Fontsource پیدا کنید.
+
+         <Tabs syncKey="pkg">
+
+    <TabItem label="npm">
+
+    ```sh
+    npm install @fontsource/ibm-plex-serif
+    ```
+
+           </TabItem>
+
+        <TabItem label="pnpm">
+
+    ```sh
+    pnpm add @fontsource/ibm-plex-serif
+    ```
+
+           </TabItem>
+
+        <TabItem label="Yarn">
+
+    ```sh
+    yarn add @fontsource/ibm-plex-serif
+    ```
+
+           </TabItem>
+
+      </Tabs>
+
+3.  فایل‌های CSS مربوط به Fontsource را به آرایه `customCss` در پیکربندی Starlight، در فایل `astro.config.mjs`، اضافه کنید:
+
+    ```diff lang="js"
+    // astro.config.mjs
+    import { defineConfig } from 'astro/config';
+    import starlight from '@astrojs/starlight';
+
+    export default defineConfig({
+    	integrations: [
+    		starlight({
+    			title: 'Docs With a Custom Typeface',
+    			customCss: [
+    +				// فایل‌های Fontsource برای وزن‌های معمولی و نیمه‌پررنگ (semi-bold).
+    +				'@fontsource/ibm-plex-serif/400.css',
+    +				'@fontsource/ibm-plex-serif/600.css',
+    			],
+    		}),
+    	],
+    });
+    ```
+
+    Fontsource برای هر فونت چند فایل CSS ارائه می‌دهد. برای اینکه بفهمید از کدام استفاده کنید، [مستندات Fontsource](https://fontsource.org/docs/getting-started/install#4-weights-and-styles) درباره اضافه کردن وزن‌ها و سبک‌های مختلف را ببینید.
+
+</Steps>
+
+### استفاده از فونت‌ها
+
+برای اعمال فونتی که راه‌اندازی کرده‌اید روی وب‌سایت، نام آن را در یک [فایل CSS سفارشی](/fa/guides/css-and-tailwind/#custom-css-styles) استفاده کنید.
+برای مثال، برای تغییر فونت پیش‌فرض Starlight در همه جا، ویژگی سفارشی `--sl-font` را تنظیم کنید:
+
+```css
+/* src/styles/custom.css */
+
+:root {
+	--sl-font: 'IBM Plex Serif', serif;
+}
+```
+
+اگر می‌خواهید فونت را فقط روی بخش‌های مشخصی اعمال کنید، می‌توانید CSS دقیق‌تری بنویسید.
+برای مثال، برای تعیین فونت فقط برای محتوای اصلی و نه نوارهای کناری:
+
+```css
+/* src/styles/custom.css */
+
+main {
+	font-family: 'IBM Plex Serif', serif;
+}
+```
+
+برای اضافه کردن استایل‌ها به وب‌سایت، [راهنمای CSS سفارشی](/fa/guides/css-and-tailwind/#custom-css-styles) را دنبال کنید.

@@ -1,0 +1,699 @@
+---
+title: ناوبری نوار کناری
+description: یاد بگیرید چطور لینک‌های ناوبری نوار کناری وب‌سایت Starlight را راه‌اندازی و سفارشی کنید.
+---
+
+import { FileTree } from '@astrojs/starlight/components';
+import SidebarPreview from '~/components/sidebar-preview.astro';
+
+یک نوار کناری منظم برای مستندات خوب ضروری است، چون یکی از راه‌های اصلی کاربران برای جابه‌جایی در وب‌سایت است. Starlight مجموعه کاملی از گزینه‌ها برای سفارشی کردن چیدمان و محتوای نوار کناری ارائه می‌دهد.
+
+## نوار کناری پیش‌فرض
+
+Starlight به‌طور پیش‌فرض نوار کناری را بر اساس ساختار فایل‌های مستندات شما به‌صورت خودکار می‌سازد و ویژگی `title` هر فایل را به‌عنوان آیتم نوار کناری استفاده می‌کند.
+
+برای مثال، با ساختار فایل زیر:
+
+<FileTree>
+
+- src/
+  - content/
+    - docs/
+      - constellations/
+        - andromeda.md
+        - orion.md
+      - stars/
+        - betelgeuse.md
+
+</FileTree>
+
+این نوار کناری به‌طور خودکار ساخته می‌شود:
+
+<SidebarPreview
+	config={[
+		{
+			label: 'constellations',
+			items: [
+				{ label: 'Andromeda', link: '' },
+				{ label: 'Orion', link: '' },
+			],
+		},
+		{
+			label: 'stars',
+			items: [{ label: 'Betelgeuse', link: '' }],
+		},
+	]}
+/>
+
+درباره نوار کناری خودکار در بخش [لینک‌های خودکار](#لینکهای-خودکار) بیشتر بخوانید.
+
+## افزودن لینک و گروه لینک
+
+برای پیکربندی لینک‌ها و گروه‌های لینک (زیر یک سرتیتر باز و بسته‌شونده) در نوار کناری، از ویژگی [`starlight.sidebar`](/fa/reference/configuration/#sidebar) در `astro.config.mjs` استفاده کنید.
+
+با ترکیب لینک‌ها و گروه‌ها می‌توانید چیدمان‌های بسیار متنوعی برای نوار کناری بسازید.
+
+### لینک‌های داخلی
+
+برای اضافه کردن لینک به یک صفحه در `src/content/docs/`، از یک شیء با ویژگی `slug` استفاده کنید.
+به‌طور پیش‌فرض، عنوان صفحه لینک‌شده به‌عنوان برچسب استفاده می‌شود.
+
+برای مثال، با پیکربندی زیر:
+
+```js "slug:"
+starlight({
+	sidebar: [
+		{ slug: 'constellations/andromeda' },
+		{ slug: 'constellations/orion' },
+	],
+});
+```
+
+و ساختار فایل زیر:
+
+<FileTree>
+
+- src/
+  - content/
+    - docs/
+      - constellations/
+        - andromeda.md
+        - orion.md
+
+</FileTree>
+
+این نوار کناری ساخته می‌شود:
+
+<SidebarPreview
+	config={[
+		{ label: 'Andromeda', link: '' },
+		{ label: 'Orion', link: '' },
+	]}
+/>
+
+برای تغییر مقدارهایی که از frontmatter صفحه لینک‌شده گرفته می‌شوند، می‌توانید ویژگی‌های `label`، [`translations`](#چندزبانگی) و [`attrs`](#ویژگیهای-سفارشی-html) را اضافه کنید.
+
+برای جزئیات بیشتر درباره کنترل ظاهر نوار کناری از طریق frontmatter صفحه، بخش [«سفارشی کردن لینک‌های خودکار»](#سفارشی-کردن-لینکهای-خودکار-در-frontmatter) را ببینید.
+
+#### شکل کوتاه لینک‌های داخلی
+
+لینک‌های داخلی را می‌توان به‌شکل کوتاه‌تر، فقط با یک رشته برای slug صفحه، هم تعیین کرد.
+
+برای مثال، پیکربندی زیر با پیکربندی بالا که از `slug` استفاده می‌کرد یکسان است:
+
+```js "slug:"
+starlight({
+	sidebar: ['constellations/andromeda', 'constellations/orion'],
+});
+```
+
+### لینک‌های دیگر
+
+برای اضافه کردن لینک به یک صفحه بیرونی یا صفحه‌ای که جزو مستندات نیست، از یک شیء با ویژگی‌های `label` و `link` استفاده کنید.
+
+```js "label:" "link:"
+starlight({
+	sidebar: [
+		// لینک به صفحه‌ای در همین وب‌سایت که جزو مستندات نیست.
+		{ label: 'Meteor Store', link: '/shop/' },
+		// لینک بیرونی به وب‌سایت NASA.
+		{ label: 'NASA', link: 'https://www.nasa.gov/' },
+	],
+});
+```
+
+پیکربندی بالا این نوار کناری را می‌سازد:
+
+<SidebarPreview
+	config={[
+		{ label: 'Meteor Store', link: '' },
+		{ label: 'NASA', link: 'https://www.nasa.gov/' },
+	]}
+/>
+
+### گروه‌ها
+
+می‌توانید با گروه‌بندی لینک‌های مرتبط زیر یک سرتیتر باز و بسته‌شونده، به نوار کناری ساختار بدهید.
+گروه‌ها می‌توانند هم لینک و هم زیرگروه داشته باشند.
+
+برای اضافه کردن گروه، از یک شیء با ویژگی‌های `label` و `items` استفاده کنید.
+`label` به‌عنوان سرتیتر گروه استفاده می‌شود.
+لینک‌ها یا زیرگروه‌ها را به آرایه `items` اضافه کنید.
+
+```js /^\s*(label:|items:)/
+starlight({
+	sidebar: [
+		// گروهی از لینک‌ها با برچسب "Constellations".
+		{
+			label: 'Constellations',
+			items: [
+				'constellations/carina',
+				'constellations/centaurus',
+				// یک گروه تودرتو از لینک‌ها برای صورت‌های فلکی فصلی.
+				{
+					label: 'Seasonal',
+					items: [
+						'constellations/andromeda',
+						'constellations/orion',
+						'constellations/ursa-minor',
+					],
+				},
+			],
+		},
+	],
+});
+```
+
+پیکربندی بالا این نوار کناری را می‌سازد:
+
+<SidebarPreview
+	config={[
+		{
+			label: 'Constellations',
+			items: [
+				{ label: 'Carina', link: '' },
+				{ label: 'Centaurus', link: '' },
+				{
+					label: 'Seasonal',
+					items: [
+						{ label: 'Andromeda', link: '' },
+						{ label: 'Orion', link: '' },
+						{ label: 'Ursa Minor', link: '' },
+					],
+				},
+			],
+		},
+	]}
+/>
+
+### لینک‌های خودکار
+
+Starlight می‌تواند بر اساس یک پوشه از مستندات، لینک‌های نوار کناری را به‌طور خودکار بسازد.
+این کار زمانی مفید است که نمی‌خواهید همه آیتم‌های یک گروه را دستی وارد کنید.
+
+به‌طور پیش‌فرض، صفحه‌ها بر اساس [`id`](/fa/reference/route-data/#id) فایل و به ترتیب حروف الفبا مرتب می‌شوند.
+
+برای اضافه کردن لینک‌های خودکار، از یک شیء با ویژگی `autogenerate` استفاده کنید.
+در پیکربندی `autogenerate` باید `directory` (پوشه‌ای که آیتم‌های نوار کناری از آن ساخته می‌شوند) را تعیین کنید.
+برای مثال، با پیکربندی زیر:
+
+```js "label:" "autogenerate:"
+starlight({
+	sidebar: [
+		{
+			label: 'Constellations',
+			// ساخت خودکار لینک‌ها برای پوشه 'constellations'.
+			items: [{ autogenerate: { directory: 'constellations' } }],
+		},
+	],
+});
+```
+
+و ساختار فایل زیر:
+
+<FileTree>
+
+- src/
+  - content/
+    - docs/
+      - constellations/
+        - carina.md
+        - centaurus.md
+        - seasonal/
+          - andromeda.md
+
+</FileTree>
+
+این نوار کناری ساخته می‌شود:
+
+<SidebarPreview
+	config={[
+		{
+			label: 'Constellations',
+			items: [
+				{ label: 'Carina', link: '' },
+				{ label: 'Centaurus', link: '' },
+				{
+					label: 'seasonal',
+					items: [{ label: 'Andromeda', link: '' }],
+				},
+			],
+		},
+	]}
+/>
+
+## سفارشی کردن لینک‌های خودکار در frontmatter
+
+برای سفارشی کردن لینک‌های خودکار، از [فیلد `sidebar` در frontmatter](/fa/reference/frontmatter/#sidebar) هر صفحه استفاده کنید.
+
+گزینه‌های نوار کناری در frontmatter به شما اجازه می‌دهند یک [برچسب سفارشی](/fa/reference/frontmatter/#label) تعیین کنید، از [ویژگی‌های سفارشی](/fa/reference/frontmatter/#attrs) استفاده کنید، به لینک یک [نشان](/fa/reference/frontmatter/#badge) اضافه کنید، لینک را از نوار کناری [پنهان کنید](/fa/reference/frontmatter/#hidden)، یا [ترتیب سفارشی](/fa/reference/frontmatter/#order) تعیین کنید.
+
+```md "sidebar:"
+---
+# src/content/docs/example.md
+title: My page
+sidebar:
+  # یک برچسب سفارشی برای لینک تعیین کن
+  label: Custom sidebar label
+  # ترتیب سفارشی برای لینک (عددهای کوچک‌تر بالاتر نمایش داده می‌شوند)
+  order: 2
+  # یک نشان به لینک اضافه کن
+  badge:
+    text: New
+    variant: tip
+---
+```
+
+گروهی با لینک‌های خودکار که صفحه‌ای با frontmatter بالا را شامل شود، این نوار کناری را می‌سازد:
+
+<SidebarPreview
+	config={[
+		{
+			label: 'Guides',
+			items: [
+				{ label: 'A page', link: '' },
+				{
+					label: 'Custom sidebar label',
+					link: '',
+					badge: { text: 'New', variant: 'tip' },
+				},
+				{ label: 'Another page', link: '' },
+			],
+		},
+	]}
+/>
+
+:::note
+پیکربندی `sidebar` در frontmatter فقط برای لینک‌های خودکار و لینک‌های مستنداتی که با ویژگی `slug` تعریف شده‌اند استفاده می‌شود. این پیکربندی روی لینک‌هایی که با ویژگی `link` تعریف شده‌اند اثری ندارد.
+:::
+
+## نشان‌ها
+
+لینک‌ها و گروه‌ها می‌توانند ویژگی `badge` هم داشته باشند تا یک نشان کنار برچسبشان نمایش داده شود.
+
+```js {9,16}
+starlight({
+	sidebar: [
+		{
+			label: 'Stars',
+			items: [
+				// لینکی با نشان "Supergiant".
+				{
+					slug: 'stars/persei',
+					badge: 'Supergiant',
+				},
+			],
+		},
+		// گروهی با نشان "Outdated".
+		{
+			label: 'Moons',
+			badge: 'Outdated',
+			items: [{ autogenerate: { directory: 'moons' } }],
+		},
+	],
+});
+```
+
+پیکربندی بالا این نوار کناری را می‌سازد:
+
+<SidebarPreview
+	config={[
+		{
+			label: 'Stars',
+			items: [
+				{
+					label: 'Persei',
+					link: '',
+					badge: { text: 'Supergiant', variant: 'default' },
+				},
+			],
+		},
+		{
+			label: 'Moons',
+			badge: { text: 'Outdated', variant: 'default' },
+			items: [
+				{
+					label: 'Io',
+					link: '',
+				},
+				{
+					label: 'Europa',
+					link: '',
+				},
+				{
+					label: 'Ganymede',
+					link: '',
+				},
+			],
+		},
+	]}
+/>
+
+### انواع نشان و استایل سفارشی
+
+استایل نشان را با یک شیء با ویژگی‌های `text`، `variant` و `class` سفارشی کنید.
+
+`text` محتوایی است که نمایش داده می‌شود (مثلاً "New").
+به‌طور پیش‌فرض، نشان از رنگ اصلی (accent) وب‌سایت شما استفاده می‌کند. برای استفاده از یکی از استایل‌های داخلی نشان، ویژگی `variant` را برابر یکی از این مقدارها قرار دهید: `note`، `tip`، `danger`، `caution` یا `success`.
+
+همچنین می‌توانید با قرار دادن نام یک کلاس CSS در ویژگی `class`، یک استایل سفارشی برای نشان بسازید.
+
+```js {9}
+starlight({
+	sidebar: [
+		{
+			label: 'Stars',
+			items: [
+				// لینکی با نشان زرد "Stub".
+				{
+					slug: 'stars/sirius',
+					badge: { text: 'Stub', variant: 'caution' },
+				},
+			],
+		},
+	],
+});
+```
+
+پیکربندی بالا این نوار کناری را می‌سازد:
+
+<SidebarPreview
+	config={[
+		{
+			label: 'Stars',
+			items: [
+				{
+					label: 'Sirius',
+					link: '',
+					badge: { text: 'Stub', variant: 'caution' },
+				},
+			],
+		},
+	]}
+/>
+
+درباره [استفاده و سفارشی‌سازی نشان‌ها](/fa/components/badges/#usage) بیشتر بخوانید.
+
+## ویژگی‌های سفارشی HTML
+
+لینک‌ها می‌توانند ویژگی `attrs` هم داشته باشند تا ویژگی‌های (attributes) سفارشی HTML به عنصر لینک اضافه شود.
+
+در مثال زیر، از `attrs` برای اضافه کردن ویژگی `target="_blank"` استفاده شده تا لینک در یک تب جدید باز شود، و همچنین یک ویژگی `style` سفارشی برای ایتالیک کردن برچسب لینک اعمال شده است:
+
+```js {10}
+starlight({
+	sidebar: [
+		{
+			label: 'Resources',
+			items: [
+				// لینک بیرونی به وب‌سایت NASA که در تب جدید باز می‌شود.
+				{
+					label: 'NASA',
+					link: 'https://www.nasa.gov/',
+					attrs: { target: '_blank', style: 'font-style: italic' },
+				},
+			],
+		},
+	],
+});
+```
+
+پیکربندی بالا این نوار کناری را می‌سازد:
+
+<SidebarPreview
+	config={[
+		{
+			label: 'Resources',
+			items: [
+				{
+					label: 'NASA',
+					link: 'https://www.nasa.gov/',
+					attrs: {
+						target: '_blank',
+						style: 'font-style: italic',
+					},
+				},
+			],
+		},
+	]}
+/>
+
+### ویژگی‌های سفارشی HTML برای لینک‌های خودکار
+
+با تعریف ویژگی `attrs` در پیکربندی `autogenerate`، ویژگی‌های HTML همه [لینک‌های خودکار](#لینکهای-خودکار) را سفارشی کنید.
+هر صفحه می‌تواند با [فیلد `sidebar.attrs` در frontmatter](/fa/reference/frontmatter/#attrs) ویژگی‌های سفارشی خودش را تعیین کند که با پیکربندی `autogenerate.attrs` ادغام می‌شوند.
+
+برای مثال، با پیکربندی زیر:
+
+```js {8}
+starlight({
+	sidebar: [
+		{
+			autogenerate: {
+				// ساخت خودکار لینک‌ها برای پوشه 'constellations'.
+				directory: 'constellations',
+				// همه برچسب‌های لینک‌های خودکار را ایتالیک کن.
+				attrs: { style: 'font-style: italic' },
+			},
+		},
+	],
+});
+```
+
+و ساختار فایل زیر:
+
+<FileTree>
+
+- src/
+  - content/
+    - docs/
+      - constellations/
+        - carina.md
+        - centaurus.md
+        - seasonal/
+          - andromeda.md
+
+</FileTree>
+
+این نوار کناری ساخته می‌شود که همه لینک‌های خودکار آن ایتالیک هستند:
+
+<SidebarPreview
+	config={[
+		{ label: 'Carina', link: '', attrs: { style: 'font-style: italic' } },
+		{ label: 'Centaurus', link: '', attrs: { style: 'font-style: italic' } },
+		{
+			label: 'seasonal',
+			items: [
+				{
+					label: 'Andromeda',
+					link: '',
+					attrs: { style: 'font-style: italic' },
+				},
+			],
+		},
+	]}
+/>
+
+## چندزبانگی
+
+برای ترجمه برچسب لینک یا گروه به هر زبان پشتیبانی‌شده، از ویژگی `translations` در آیتم‌های لینک و گروه استفاده کنید؛ کلید آن یک برچسب زبان [BCP-47](https://www.w3.org/International/questions/qa-choosing-language-tags) (مثلاً `"en"`، `"ar"` یا `"zh-CN"`) و مقدار آن برچسب ترجمه‌شده است.
+ویژگی `label` برای زبان پیش‌فرض و زبان‌هایی که ترجمه ندارند استفاده می‌شود.
+
+```js {5-7,11-13,18-20}
+starlight({
+	sidebar: [
+		{
+			label: 'Constellations',
+			translations: {
+				'pt-BR': 'Constelações',
+			},
+			items: [
+				{
+					label: 'Andromeda',
+					translations: {
+						'pt-BR': 'Andrômeda',
+					},
+					slug: 'constellations/andromeda',
+				},
+				{
+					label: 'Scorpius',
+					translations: {
+						'pt-BR': 'Escorpião',
+					},
+					slug: 'constellations/scorpius',
+				},
+			],
+		},
+	],
+});
+```
+
+مرور مستندات به زبان پرتغالی برزیلی این نوار کناری را نشان می‌دهد:
+
+<SidebarPreview
+	config={[
+		{
+			label: 'Constelação',
+			items: [
+				{ label: 'Andrômeda', link: '' },
+				{ label: 'Escorpião', link: '' },
+			],
+		},
+	]}
+/>
+
+### چندزبانگی با لینک‌های داخلی
+
+[لینک‌های داخلی](#لینکهای-داخلی) به‌طور پیش‌فرض از عنوان ترجمه‌شده صفحه‌ها در frontmatter محتوا استفاده می‌کنند:
+
+```js {9-10}
+starlight({
+	sidebar: [
+		{
+			label: 'Constellations',
+			translations: {
+				'pt-BR': 'Constelações',
+			},
+			items: [
+				{ slug: 'constellations/andromeda' },
+				{ slug: 'constellations/scorpius' },
+			],
+		},
+	],
+});
+```
+
+مرور مستندات به زبان پرتغالی برزیلی این نوار کناری را نشان می‌دهد:
+
+<SidebarPreview
+	config={[
+		{
+			label: 'Constelações',
+			items: [
+				{ label: 'Andrômeda', link: '' },
+				{ label: 'Escorpião', link: '' },
+			],
+		},
+	]}
+/>
+
+در وب‌سایت‌های چندزبانه، مقدار `slug` شامل بخش زبان در URL نیست.
+برای مثال، اگر صفحه‌هایی در `en/intro` و `pt-br/intro` دارید، هنگام پیکربندی نوار کناری slug برابر `intro` است.
+
+### چندزبانگی با نشان‌ها
+
+برای [نشان‌ها](#نشانها)، ویژگی `text` می‌تواند یک رشته باشد، یا در وب‌سایت‌های چندزبانه، یک شیء با مقدار جداگانه برای هر زبان.
+در حالت شیء، کلیدها باید برچسب‌های [BCP-47](https://www.w3.org/International/questions/qa-choosing-language-tags) باشند (مثلاً `en`، `ar` یا `zh-CN`):
+
+```js {11-16}
+starlight({
+	sidebar: [
+		{
+			label: 'Constellations',
+			translations: {
+				'pt-BR': 'Constelações',
+			},
+			items: [
+				{
+					slug: 'constellations/andromeda',
+					badge: {
+						text: {
+							en: 'New',
+							'pt-BR': 'Novo',
+						},
+					},
+				},
+			],
+		},
+	],
+});
+```
+
+مرور مستندات به زبان پرتغالی برزیلی این نوار کناری را نشان می‌دهد:
+
+<SidebarPreview
+	config={[
+		{
+			label: 'Constelações',
+			items: [
+				{
+					label: 'Andrômeda',
+					link: '',
+					badge: { text: 'Novo', variant: 'default' },
+				},
+			],
+		},
+	]}
+/>
+
+## جمع کردن گروه‌ها
+
+با قرار دادن ویژگی `collapsed` برابر `true`، گروه‌های لینک به‌طور پیش‌فرض بسته (جمع‌شده) نمایش داده می‌شوند.
+
+```js {5-6}
+starlight({
+	sidebar: [
+		{
+			label: 'Constellations',
+			// گروه را به‌طور پیش‌فرض ببند.
+			collapsed: true,
+			items: ['constellations/andromeda', 'constellations/orion'],
+		},
+	],
+});
+```
+
+پیکربندی بالا این نوار کناری را می‌سازد:
+
+<SidebarPreview
+	config={[
+		{
+			label: 'Constellations',
+			collapsed: true,
+			items: [
+				{ label: 'Andromeda', link: '' },
+				{ label: 'Orion', link: '' },
+			],
+		},
+	]}
+/>
+
+[زیرگروه‌های خودکار](#لینکهای-خودکار) را هم می‌توان با قرار دادن ویژگی `autogenerate.collapsed` برابر `true` به‌طور پیش‌فرض بسته نگه داشت.
+
+```js {9-10}
+starlight({
+	sidebar: [
+		{
+			label: 'Constellations',
+			items: [
+				{
+					autogenerate: {
+						directory: 'constellations',
+						// زیرگروه‌های خودکار را به‌طور پیش‌فرض ببند.
+						collapsed: true,
+					},
+				},
+			],
+		},
+	],
+});
+```
+
+پیکربندی بالا این نوار کناری را می‌سازد:
+
+<SidebarPreview
+	config={[
+		{
+			label: 'Constellations',
+			items: [
+				{ label: 'Carina', link: '' },
+				{ label: 'Centaurus', link: '' },
+				{
+					label: 'seasonal',
+					collapsed: true,
+					items: [{ label: 'Andromeda', link: '' }],
+				},
+			],
+		},
+	]}
+/>
