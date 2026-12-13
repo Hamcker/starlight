@@ -1,0 +1,32 @@
+---
+title: مرجع آیکون‌ها
+description: مروری بر همه آیکون‌های موجود در Starlight.
+---
+
+Starlight مجموعه‌ای از آیکون‌های داخلی دارد که می‌توانید با کامپوننت `<Icon>` در محتوای خود نمایش دهید.
+
+## استفاده از آیکون‌ها
+
+آیکون‌ها را می‌توان با کامپوننت [`<Icon>`](/fa/components/icons/) نمایش داد.
+از آن‌ها در کامپوننت‌های دیگر، مثل [کارت‌ها](/fa/components/cards/)، یا تنظیماتی مثل [دکمه‌های hero](/fa/reference/frontmatter/#hero) هم زیاد استفاده می‌شود.
+
+## نوع `StarlightIcon`
+
+از نوع TypeScript به نام `StarlightIcon` برای اشاره به نام [آیکون‌های داخلی Starlight](#همه-آیکونها) استفاده کنید.
+
+```ts {2} /icon: (StarlightIcon)/
+// src/icon.ts
+import type { StarlightIcon } from '@astrojs/starlight/types';
+
+function getIconLabel(icon: StarlightIcon) {
+	// …
+}
+```
+
+## همه آیکون‌ها
+
+فهرست همه آیکون‌های موجود همراه با نامشان در زیر آمده است. روی یک آیکون کلیک کنید تا نامش در کلیپ‌بورد کپی شود.
+
+import IconsList from '~/components/icons-list.astro';
+
+<IconsList labels={{ copied: 'کپی شد!' }} />
