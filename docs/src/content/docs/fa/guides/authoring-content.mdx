@@ -1,0 +1,698 @@
+---
+title: نوشتن محتوا با Markdown
+description: مروری بر سینتکس Markdown که Starlight از آن پشتیبانی می‌کند.
+---
+
+Starlight از همه سینتکس [Markdown](https://daringfireball.net/projects/markdown/) در فایل‌های `.md` پشتیبانی می‌کند و برای تعریف فراداده‌هایی مثل عنوان و توضیح، از frontmatter با فرمت [YAML](https://dev.to/paulasantamaria/introduction-to-yaml-125f) استفاده می‌کند.
+
+اگر از فرمت‌های MDX یا Markdoc استفاده می‌کنید، حتماً [مستندات MDX](https://mdxjs.com/docs/what-is-mdx/#markdown) یا [مستندات Markdoc](https://markdoc.dev/docs/syntax) را ببینید، چون پشتیبانی و نحوه استفاده از Markdown در آن‌ها ممکن است فرق داشته باشد.
+
+## Frontmatter
+
+می‌توانید هر صفحه در Starlight را با تنظیم مقدارهایی در frontmatter آن سفارشی کنید.
+frontmatter در بالای فایل و بین دو جداکننده `---` نوشته می‌شود:
+
+```md title="src/content/docs/example.md"
+---
+title: عنوان صفحه من
+---
+
+محتوای صفحه بعد از دومین `---` می‌آید.
+```
+
+هر صفحه باید دست‌کم یک `title` داشته باشد.
+برای دیدن همه فیلدهای موجود و روش اضافه کردن فیلدهای سفارشی، [مرجع frontmatter](/fa/reference/frontmatter/) را ببینید.
+
+## استایل‌های درون‌خطی
+
+متن می‌تواند **پررنگ**، _ایتالیک_ یا ~~خط‌خورده~~ باشد.
+
+```md
+متن می‌تواند **پررنگ**، _ایتالیک_ یا ~~خط‌خورده~~ باشد.
+```
+
+می‌توانید [به صفحه دیگری لینک بدهید](/fa/getting-started/).
+
+```md
+می‌توانید [به صفحه دیگری لینک بدهید](/fa/getting-started/).
+```
+
+می‌توانید `کد درون‌خطی` را با بک‌تیک مشخص کنید.
+
+```md
+می‌توانید `کد درون‌خطی` را با بک‌تیک مشخص کنید.
+```
+
+## تصاویر
+
+تصاویر در Starlight از [پشتیبانی داخلی Astro برای بهینه‌سازی فایل‌ها](https://docs.astro.build/en/guides/images/) استفاده می‌کنند.
+
+Markdown و MDX از سینتکس Markdown برای نمایش تصویر پشتیبانی می‌کنند که شامل متن جایگزین (alt-text) برای صفحه‌خوان‌ها و فناوری‌های کمکی است.
+
+![تصویری از سیاره‌ها و ستاره‌ها همراه با کلمه «astro»](https://raw.githubusercontent.com/withastro/docs/main/public/default-og-image.png)
+
+```md
+![تصویری از سیاره‌ها و ستاره‌ها همراه با کلمه «astro»](https://raw.githubusercontent.com/withastro/docs/main/public/default-og-image.png)
+```
+
+برای تصاویری که به‌صورت محلی در پروژه ذخیره شده‌اند، مسیرهای نسبی هم پشتیبانی می‌شوند.
+
+```md
+// src/content/docs/page-1.md
+
+![یک موشک در فضا](../../assets/images/rocket.svg)
+```
+
+## سرتیترها
+
+می‌توانید با سرتیترها به محتوا ساختار بدهید. سرتیترها در Markdown با چند `#` در ابتدای خط مشخص می‌شوند.
+
+### ساختاردهی محتوای صفحه در Starlight
+
+Starlight طوری پیکربندی شده که عنوان صفحه را به‌طور خودکار به‌عنوان سرتیتر سطح اول استفاده کند و در بالای فهرست مطالب هر صفحه یک سرتیتر «Overview» (مرور کلی) قرار دهد. پیشنهاد می‌کنیم هر صفحه را با یک پاراگراف معمولی شروع کنید و برای سرتیترهای داخل صفحه از `<h2>` به پایین استفاده کنید:
+
+```md
+---
+title: Markdown Guide
+description: How to use Markdown in Starlight
+---
+
+This page describes how to use Markdown in Starlight.
+
+## Inline Styles
+
+## Headings
+```
+
+### لینک‌های لنگر خودکار برای سرتیترها
+
+استفاده از سرتیترها در Markdown به‌طور خودکار لینک‌های لنگر (anchor link) می‌سازد تا بتوانید مستقیماً به بخش‌های مشخصی از صفحه لینک بدهید:
+
+```md
+---
+title: My page of content
+description: How to use Starlight's built-in anchor links
+---
+
+## Introduction
+
+I can link to [my conclusion](#conclusion) lower on the same page.
+
+## Conclusion
+
+`https://my-site.com/page1/#introduction` navigates directly to my Introduction.
+```
+
+سرتیترهای سطح ۲ (`<h2>`) و سطح ۳ (`<h3>`) به‌طور خودکار در فهرست مطالب صفحه نمایش داده می‌شوند.
+
+درباره نحوه پردازش `id` سرتیترها توسط Astro در [مستندات Astro](https://docs.astro.build/en/guides/markdown-content/#heading-ids) بیشتر بخوانید.
+
+## یادداشت‌های کناری
+
+یادداشت‌های کناری (asides، که به آن‌ها «admonition» یا «callout» هم می‌گویند) برای نمایش اطلاعات تکمیلی در کنار محتوای اصلی صفحه مفید هستند.
+
+Starlight یک سینتکس اختصاصی Markdown برای نمایش یادداشت‌های کناری دارد. بلوک یادداشت کناری با یک جفت سه‌نقطه‌ای `:::` که دور محتوا قرار می‌گیرد مشخص می‌شود و می‌تواند از نوع `note`، `tip`، `caution` یا `danger` باشد.
+
+می‌توانید هر نوع محتوای Markdown دیگری را داخل یادداشت کناری قرار دهید، اما یادداشت‌های کناری برای محتوای کوتاه و مختصر مناسب‌تر هستند.
+
+### یادداشت کناری از نوع note
+
+:::note
+Starlight مجموعه ابزاری برای ساخت وب‌سایت مستندات است که با [Astro](https://astro.build/) ساخته شده. با این دستور می‌توانید شروع کنید:
+
+```sh
+npm create astro@latest -- --template starlight
+```
+
+:::
+
+````md
+:::note
+Starlight مجموعه ابزاری برای ساخت وب‌سایت مستندات است که با [Astro](https://astro.build/) ساخته شده. با این دستور می‌توانید شروع کنید:
+
+```sh
+npm create astro@latest -- --template starlight
+```
+
+:::
+````
+
+### عنوان سفارشی برای یادداشت‌های کناری
+
+می‌توانید عنوان سفارشی یادداشت کناری را بعد از نوع آن و داخل کروشه بنویسید؛ مثلاً `:::tip[می‌دانستید؟]`.
+
+:::tip[می‌دانستید؟]
+Astro با [«معماری جزیره‌ای (Islands Architecture)»](https://docs.astro.build/en/concepts/islands/) به شما کمک می‌کند وب‌سایت‌های سریع‌تری بسازید.
+:::
+
+```md
+:::tip[می‌دانستید؟]
+Astro با [«معماری جزیره‌ای (Islands Architecture)»](https://docs.astro.build/en/concepts/islands/) به شما کمک می‌کند وب‌سایت‌های سریع‌تری بسازید.
+:::
+```
+
+### آیکون سفارشی برای یادداشت‌های کناری
+
+می‌توانید آیکون سفارشی یادداشت کناری را بعد از نوع آن یا [عنوان سفارشی](#عنوان-سفارشی-برای-یادداشتهای-کناری) و داخل آکولاد بنویسید؛ به‌ترتیب مثلاً `:::tip{icon="heart"}` یا `:::tip[می‌دانستید؟]{icon="heart"}`.
+نام آیکون باید نام [یکی از آیکون‌های داخلی Starlight](/fa/reference/icons/#all-icons) باشد.
+
+:::tip{icon="heart"}
+Astro با [«معماری جزیره‌ای (Islands Architecture)»](https://docs.astro.build/en/concepts/islands/) به شما کمک می‌کند وب‌سایت‌های سریع‌تری بسازید.
+:::
+
+```md
+:::tip{icon="heart"}
+Astro با [«معماری جزیره‌ای (Islands Architecture)»](https://docs.astro.build/en/concepts/islands/) به شما کمک می‌کند وب‌سایت‌های سریع‌تری بسازید.
+:::
+```
+
+### انواع دیگر یادداشت کناری
+
+یادداشت‌های caution و danger برای جلب توجه کاربر به جزئیاتی مفید هستند که ممکن است او را به اشتباه بیندازند.
+اگر می‌بینید خیلی از آن‌ها استفاده می‌کنید، شاید نشانه‌ای باشد که چیزی که مستند می‌کنید به طراحی دوباره نیاز دارد.
+
+:::caution
+اگر مطمئن نیستید که یک وب‌سایت مستندات فوق‌العاده می‌خواهید، قبل از استفاده از [Starlight](/fa/) دوباره فکر کنید.
+:::
+
+:::danger
+کاربران شما به لطف قابلیت‌های مفید Starlight ممکن است بهره‌وری بیشتری داشته باشند و استفاده از محصولتان برایشان آسان‌تر شود.
+
+- ناوبری واضح
+- تم رنگی قابل تنظیم توسط کاربر
+- [پشتیبانی از چندزبانگی](/fa/guides/i18n/)
+
+:::
+
+```md
+:::caution
+اگر مطمئن نیستید که یک وب‌سایت مستندات فوق‌العاده می‌خواهید، قبل از استفاده از [Starlight](/fa/) دوباره فکر کنید.
+:::
+
+:::danger
+کاربران شما به لطف قابلیت‌های مفید Starlight ممکن است بهره‌وری بیشتری داشته باشند و استفاده از محصولتان برایشان آسان‌تر شود.
+
+- ناوبری واضح
+- تم رنگی قابل تنظیم توسط کاربر
+- [پشتیبانی از چندزبانگی](/fa/guides/i18n/)
+
+:::
+```
+
+## نقل‌قول‌ها
+
+> این یک نقل‌قول (blockquote) است که معمولاً برای نقل کردن حرف شخص یا سند دیگری استفاده می‌شود.
+>
+> نقل‌قول‌ها با یک `>` در ابتدای هر خط مشخص می‌شوند.
+
+```md
+> این یک نقل‌قول (blockquote) است که معمولاً برای نقل کردن حرف شخص یا سند دیگری استفاده می‌شود.
+>
+> نقل‌قول‌ها با یک `>` در ابتدای هر خط مشخص می‌شوند.
+```
+
+## بلوک‌های کد
+
+بلوک کد با سه بک‌تیک <code>```</code> در ابتدا و انتهای آن مشخص می‌شود. می‌توانید زبان برنامه‌نویسی را بعد از بک‌تیک‌های ابتدایی بنویسید.
+
+```js
+// Javascript code with syntax highlighting.
+var fun = function lang(l) {
+	dateformat.i18n = require('./lang/' + l);
+	return true;
+};
+```
+
+````md
+```js
+// Javascript code with syntax highlighting.
+var fun = function lang(l) {
+	dateformat.i18n = require('./lang/' + l);
+	return true;
+};
+```
+````
+
+### قابلیت‌های Expressive Code
+
+Starlight از [Expressive Code](https://expressive-code.com/) برای گسترش امکانات قالب‌بندی بلوک‌های کد استفاده می‌کند.
+افزونه‌های نشانگر متن (text markers) و قاب پنجره (window frames) در Expressive Code به‌طور پیش‌فرض فعال هستند.
+نحوه رندر بلوک‌های کد را می‌توان با [گزینه پیکربندی `expressiveCode`](/fa/reference/configuration/#expressivecode) در Starlight تنظیم کرد.
+
+#### نشانگرهای متن
+
+با [نشانگرهای متن Expressive Code](https://expressive-code.com/key-features/text-markers/) در خط ابتدایی بلوک کد، می‌توانید خط‌ها یا بخش‌های مشخصی از کد را برجسته کنید.
+برای برجسته کردن کل خط از آکولاد (`{ }`) و برای برجسته کردن بخشی از متن از علامت نقل‌قول استفاده کنید.
+
+سه سبک برجسته‌سازی وجود دارد: خنثی برای جلب توجه به کد، سبز برای نشان دادن کد اضافه‌شده، و قرمز برای نشان دادن کد حذف‌شده.
+هم متن و هم کل خط را می‌توان با نشانگر پیش‌فرض، یا همراه با `ins=` و `del=`، علامت‌گذاری کرد تا برجسته‌سازی دلخواه به دست آید.
+
+Expressive Code گزینه‌های مختلفی برای سفارشی کردن ظاهر نمونه‌کدها دارد.
+بسیاری از آن‌ها را می‌توان با هم ترکیب کرد تا نمونه‌کدهایی بسیار گویا ساخت.
+برای دیدن همه گزینه‌های موجود، [مستندات Expressive Code](https://expressive-code.com/key-features/text-markers/#configuration) را ببینید.
+چند نمونه از رایج‌ترین‌ها در ادامه آمده است:
+
+- [علامت‌گذاری کل خط‌ها و بازه‌ای از خط‌ها با نشانگر `{ }`](https://expressive-code.com/key-features/text-markers/#marking-full-lines--line-ranges):
+
+  ```js {2-3}
+  function demo() {
+  	// This line (#2) and the next one are highlighted
+  	return 'This is line #3 of this snippet';
+  }
+  ```
+
+  <Tabs syncKey="content-type">
+
+  <TabItem label="Markdown/MDX">
+
+  ````md
+  ```js {2-3}
+  function demo() {
+  	// This line (#2) and the next one are highlighted
+  	return 'This is line #3 of this snippet';
+  }
+  ```
+  ````
+
+  </TabItem>
+
+  <TabItem label="Markdoc">
+
+  ````markdoc
+  ```js {% meta="{2-3}" %}
+  function demo() {
+  	// This line (#2) and the next one are highlighted
+  	return 'This is line #3 of this snippet';
+  }
+  ```
+  ````
+
+  </TabItem>
+
+  </Tabs>
+
+- [علامت‌گذاری بخشی از متن با نشانگر `" "` یا عبارت‌های منظم (regular expressions)](https://expressive-code.com/key-features/text-markers/#marking-individual-text-inside-lines):
+
+  ```js "Individual terms" /Even.*supported/
+  // Individual terms can be highlighted, too
+  function demo() {
+  	return 'Even regular expressions are supported';
+  }
+  ```
+
+  <Tabs syncKey="content-type">
+
+  <TabItem label="Markdown/MDX">
+
+  ````md
+  ```js "Individual terms" /Even.*supported/
+  // Individual terms can be highlighted, too
+  function demo() {
+  	return 'Even regular expressions are supported';
+  }
+  ```
+  ````
+
+  </TabItem>
+
+  <TabItem label="Markdoc">
+
+  ````markdoc
+  ```js {% meta="'Individual terms' /Even.*supported/" %}
+  // Individual terms can be highlighted, too
+  function demo() {
+  	return 'Even regular expressions are supported';
+  }
+  ```
+  ````
+
+  </TabItem>
+
+  </Tabs>
+
+- [علامت‌گذاری متن یا خط‌ها به‌عنوان اضافه‌شده یا حذف‌شده با `ins` یا `del`](https://expressive-code.com/key-features/text-markers/#selecting-inline-marker-types-mark-ins-del):
+
+  ```js "return true;" ins="inserted" del="deleted"
+  function demo() {
+  	console.log('These are inserted and deleted marker types');
+  	// The return statement uses the default marker type
+  	return true;
+  }
+  ```
+
+  <Tabs syncKey="content-type">
+
+  <TabItem label="Markdown/MDX">
+
+  ````md
+  ```js "return true;" ins="inserted" del="deleted"
+  function demo() {
+  	console.log('These are inserted and deleted marker types');
+  	// The return statement uses the default marker type
+  	return true;
+  }
+  ```
+  ````
+
+  </TabItem>
+
+  <TabItem label="Markdoc">
+
+  ````markdoc
+  ```js {% meta="'return true;' ins='inserted' del='deleted'" %}
+  function demo() {
+  	console.log('These are inserted and deleted marker types');
+  	// The return statement uses the default marker type
+  	return true;
+  }
+  ```
+  ````
+
+  </TabItem>
+
+  </Tabs>
+
+- [ترکیب برجسته‌سازی سینتکس با سینتکسی شبیه `diff`](https://expressive-code.com/key-features/text-markers/#combining-syntax-highlighting-with-diff-like-syntax):
+
+  ```diff lang="js"
+    function thisIsJavaScript() {
+      // This entire block gets highlighted as JavaScript,
+      // and we can still add diff markers to it!
+  -   console.log('Old code to be removed')
+  +   console.log('New and shiny code!')
+    }
+  ```
+
+  <Tabs syncKey="content-type">
+
+  <TabItem label="Markdown/MDX">
+
+  ````md
+  ```diff lang="js"
+    function thisIsJavaScript() {
+      // This entire block gets highlighted as JavaScript,
+      // and we can still add diff markers to it!
+  -   console.log('Old code to be removed')
+  +   console.log('New and shiny code!')
+    }
+  ```
+  ````
+
+  </TabItem>
+
+  <TabItem label="Markdoc">
+
+  ````markdoc
+  ```diff {% meta="lang='js'" %}
+    function thisIsJavaScript() {
+      // This entire block gets highlighted as JavaScript,
+      // and we can still add diff markers to it!
+  -   console.log('Old code to be removed')
+  +   console.log('New and shiny code!')
+    }
+  ```
+  ````
+
+  </TabItem>
+
+  </Tabs>
+
+#### قاب‌ها و عنوان‌ها
+
+بلوک‌های کد را می‌توان داخل یک قاب شبیه پنجره رندر کرد.
+برای زبان‌های اسکریپت shell (مثل `bash` یا `sh`) از قابی شبیه پنجره ترمینال استفاده می‌شود.
+زبان‌های دیگر اگر عنوان داشته باشند، داخل قابی شبیه ویرایشگر کد نمایش داده می‌شوند.
+
+عنوان اختیاری بلوک کد را می‌توان با ویژگی `title="..."` بعد از بک‌تیک‌های ابتدایی و نام زبان، یا با یک کامنت حاوی نام فایل در خط‌های اول کد تعیین کرد.
+
+- [افزودن تب نام فایل با یک کامنت](https://expressive-code.com/key-features/frames/#code-editor-frames)
+
+  ```js
+  // my-test-file.js
+  console.log('Hello World!');
+  ```
+
+  <Tabs syncKey="content-type">
+
+  <TabItem label="Markdown/MDX">
+
+  ````md
+  ```js
+  // my-test-file.js
+  console.log('Hello World!');
+  ```
+  ````
+
+  </TabItem>
+
+  <TabItem label="Markdoc">
+
+  ````md
+  ```js
+  // my-test-file.js
+  console.log('Hello World!');
+  ```
+  ````
+
+  </TabItem>
+
+  </Tabs>
+
+- [افزودن عنوان به پنجره ترمینال](https://expressive-code.com/key-features/frames/#terminal-frames)
+
+  ```bash title="Installing dependencies…"
+  npm install
+  ```
+
+  <Tabs syncKey="content-type">
+
+  <TabItem label="Markdown/MDX">
+
+  ````md
+  ```bash title="Installing dependencies…"
+  npm install
+  ```
+  ````
+
+  </TabItem>
+
+  <TabItem label="Markdoc">
+
+  ````markdoc
+  ```bash {% title="Installing dependencies…" %}
+  npm install
+  ```
+  ````
+
+  </TabItem>
+
+  </Tabs>
+
+- [غیرفعال کردن قاب پنجره با `frame="none"`](https://expressive-code.com/key-features/frames/#overriding-frame-types)
+
+  ```bash frame="none"
+  echo "This is not rendered as a terminal despite using the bash language"
+  ```
+
+  <Tabs syncKey="content-type">
+
+  <TabItem label="Markdown/MDX">
+
+  ````md
+  ```bash frame="none"
+  echo "This is not rendered as a terminal despite using the bash language"
+  ```
+  ````
+
+  </TabItem>
+
+  <TabItem label="Markdoc">
+
+  ````markdoc
+  ```bash {% frame="none" %}
+  echo "This is not rendered as a terminal despite using the bash language"
+  ```
+  ````
+
+  </TabItem>
+
+  </Tabs>
+
+## جزئیات (details)
+
+بخش‌های جزئیات (details، که به آن‌ها «disclosure» یا «accordion» هم می‌گویند) برای پنهان کردن محتوایی مفید هستند که فوراً به آن نیازی نیست.
+کاربران می‌توانند روی یک خلاصه کوتاه کلیک کنند تا بخش باز شود و محتوای کامل را ببینند.
+
+برای ساختن این بخش، از عنصرهای استاندارد HTML یعنی [`<details>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details) و [`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/summary) در محتوای Markdown استفاده کنید.
+
+می‌توانید هر سینتکس Markdown دیگری را داخل عنصر `<details>` قرار دهید.
+
+<details>
+<summary>صورت فلکی آندرومدا کجا و چه زمانی بهتر دیده می‌شود؟</summary>
+
+[صورت فلکی آندرومدا](<https://en.wikipedia.org/wiki/Andromeda_(constellation)>) در آسمان شب در ماه نوامبر و در عرض‌های جغرافیایی بین `+90°` و `−40°` بهتر از همیشه دیده می‌شود.
+
+</details>
+
+```md
+<details>
+<summary>صورت فلکی آندرومدا کجا و چه زمانی بهتر دیده می‌شود؟</summary>
+
+[صورت فلکی آندرومدا](<https://en.wikipedia.org/wiki/Andromeda_(constellation)>) در آسمان شب در ماه نوامبر و در عرض‌های جغرافیایی بین `+90°` و `−40°` بهتر از همیشه دیده می‌شود.
+
+</details>
+```
+
+## پانویس‌ها
+
+[پانویس‌ها](https://www.markdownguide.org/extended-syntax/#footnotes) برای اضافه کردن ارجاع یا توضیح کوتاه، بدون قطع کردن روند محتوا، مفید هستند. آن‌ها به‌شکل لینک‌های شماره‌دار بالانویس نمایش داده می‌شوند که به متن ارجاع‌شده در پایین صفحه می‌روند.
+
+یک پانویس را با کروشه، علامت `^` و یک شماره ارجاع تعریف کنید:
+
+```md
+این یک پانویس[^1] است که بعد از آن متن بیشتری آمده.
+
+[^1]: ارجاع من.
+```
+
+## قابلیت‌های رایج دیگر Markdown
+
+Starlight از همه سینتکس‌های دیگر Markdown، مثل فهرست‌ها و جدول‌ها، پشتیبانی می‌کند. برای مرور سریع همه عنصرهای سینتکس Markdown، [برگه تقلب Markdown از The Markdown Guide](https://www.markdownguide.org/cheat-sheet/) را ببینید.
+
+## پیکربندی پیشرفته Markdown و MDX
+
+Starlight محتوای Markdown و MDX را با [`markdown.processor`](https://docs.astro.build/en/reference/configuration-reference/#markdownprocessor) قابل پیکربندی Astro رندر می‌کند. با دادن افزونه‌ها و گزینه‌ها به پردازشگر، می‌توانید پشتیبانی از سینتکس و رفتار سفارشی را اضافه کنید. برای اطلاعات بیشتر، بخش [«Markdown processor plugins»](https://docs.astro.build/en/guides/markdown-content/#markdown-processor-plugins) را در مستندات Astro ببینید.
+
+## Markdoc
+
+Starlight از نوشتن محتوا با Markdoc پشتیبانی می‌کند؛ با استفاده از [integration آزمایشی Markdoc در Astro](https://docs.astro.build/en/guides/integrations-guide/markdoc/) و پیش‌تنظیم (preset) Markdoc برای Starlight.
+
+### ساخت پروژه جدید با Markdoc
+
+با `create astro` یک پروژه جدید Starlight بسازید که Markdoc از قبل در آن پیکربندی شده است:
+
+import { Tabs, TabItem, Steps } from '@astrojs/starlight/components';
+
+<Tabs syncKey="pkg">
+<TabItem label="npm">
+
+```sh
+npm create astro@latest -- --template starlight/markdoc
+```
+
+</TabItem>
+<TabItem label="pnpm">
+
+```sh
+pnpm create astro --template starlight/markdoc
+```
+
+</TabItem>
+<TabItem label="Yarn">
+
+```sh
+yarn create astro --template starlight/markdoc
+```
+
+</TabItem>
+</Tabs>
+
+### افزودن Markdoc به پروژه موجود
+
+اگر از قبل یک وب‌سایت Starlight دارید و می‌خواهید Markdoc را به آن اضافه کنید، این مراحل را دنبال کنید.
+
+<Steps>
+
+1.  integration مربوط به Markdoc در Astro را اضافه کنید:
+
+    <Tabs syncKey="pkg">
+
+    <TabItem label="npm">
+
+    ```sh
+    npx astro add markdoc
+    ```
+
+    </TabItem>
+
+    <TabItem label="pnpm">
+
+    ```sh
+    pnpm astro add markdoc
+    ```
+
+    </TabItem>
+
+    <TabItem label="Yarn">
+
+    ```sh
+    yarn astro add markdoc
+    ```
+
+    </TabItem>
+
+    </Tabs>
+
+2.  پیش‌تنظیم Markdoc برای Starlight را نصب کنید:
+
+    <Tabs syncKey="pkg">
+
+    <TabItem label="npm">
+
+    ```sh
+    npm install @astrojs/starlight-markdoc
+    ```
+
+    </TabItem>
+
+    <TabItem label="pnpm">
+
+    ```sh
+    pnpm add @astrojs/starlight-markdoc
+    ```
+
+    </TabItem>
+
+    <TabItem label="Yarn">
+
+    ```sh
+    yarn add @astrojs/starlight-markdoc
+    ```
+
+    </TabItem>
+
+    </Tabs>
+
+3.  یک فایل پیکربندی Markdoc به نام `markdoc.config.mjs` بسازید و از پیش‌تنظیم Markdoc برای Starlight در آن استفاده کنید:
+
+    ```js
+    import { defineMarkdocConfig } from '@astrojs/markdoc/config';
+    import starlightMarkdoc from '@astrojs/starlight-markdoc';
+
+    export default defineMarkdocConfig({
+    	extends: [starlightMarkdoc()],
+    });
+    ```
+
+</Steps>
+
+برای آشنایی بیشتر با سینتکس و قابلیت‌های Markdoc، [مستندات Markdoc](https://markdoc.dev/docs/syntax) یا [راهنمای integration مربوط به Markdoc در Astro](https://docs.astro.build/en/guides/integrations-guide/markdoc/) را ببینید.
+
+### پیکربندی پیش‌تنظیم Markdoc
+
+پیش‌تنظیم `starlightMarkdoc()` این گزینه‌های پیکربندی را می‌پذیرد:
+
+#### `headingLinks`
+
+**نوع:** `boolean`  
+**پیش‌فرض:** `true`
+
+تعیین می‌کند که سرتیترها همراه با یک لینک لنگر قابل کلیک رندر شوند یا نه.
+معادل گزینه [`markdown.headingLinks`](/fa/reference/configuration/#markdown) است که روی فایل‌های Markdown و MDX اعمال می‌شود.
+
+```js "headingLinks: false"
+export default defineMarkdocConfig({
+	// غیرفعال کردن لینک‌های لنگر پیش‌فرض سرتیترها
+	extends: [starlightMarkdoc({ headingLinks: false })],
+});
+```
